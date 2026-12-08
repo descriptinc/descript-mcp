@@ -10,18 +10,20 @@ The plugin ships skills for the workflows people use most. Each one asks a few s
 
 | Skill | What it does |
 | --- | --- |
-| `edit-talking-head-video` | Turn a raw camera recording into a finished video without editing it by hand. Removes retakes and filler words, tightens the cut, and adds scene layouts, lower-thirds, b-roll, and music. Made for vlogs, tutorials, YouTube videos, and other single-speaker recordings. |
-| `generate-video-with-voiceover` | Make a narrated explainer, short documentary, promo, product video, or intro from a script, a topic, or a voiceover recording. Adds AI narration, an optional AI avatar presenter, scene layouts, b-roll, and brand colors and logo. |
-| `edit-podcast-recording` | Turn a raw podcast or interview recording into a finished episode. Removes retakes, filler words, and pre-show setup, keeps the active speaker on screen, and adds lower-thirds plus an intro, outro, or music. Works with audio-only shows and video podcasts recorded on separate cameras or mics. |
-| `create-clips` | Turn a long podcast, interview, webinar, or livestream into short clips for YouTube Shorts, TikTok, and Instagram Reels. Finds the most interesting moments and cuts each one into its own clip with captions, the active speaker on screen, and 9:16, 1:1, or 16:9 framing. Audio-only episodes become audiograms. |
-| `translate-and-dub` | Reach viewers in other languages without re-recording. Translates a video into each language with burned-in captions, an SRT subtitle file, or AI dubbing in native-sounding voices matched to each speaker, and makes a separate version for every language. |
-| `turn-slides-into-video` | Turn a slide deck into a narrated video. Takes a PDF of the deck and builds one scene per slide, with an AI voiceover written to flow across the whole presentation and an optional AI avatar presenter. Made for presentations, pitch decks, lectures, and training slides. |
-| `generate-an-animated-story` | Generate an animated video from a story idea, like a movie-style trailer or an illustrated children's story. Creates the characters, locations, and an AI-generated clip for every scene in a realistic, cinematic, or illustrated style, with optional voiceover, music, and captions. |
-| `publish-project` | Share a finished Descript video or podcast. Publishes the project to a shareable link and a downloadable video or audio file. |
-| `export-transcript` | Get a transcript or subtitles from a Descript video or podcast. Exports TXT, Markdown, HTML, RTF, or an SRT subtitle file, with optional speaker labels, markers, and timecodes. |
-| `export-timeline` | Finish a Descript edit in Premiere Pro, DaVinci Resolve, Final Cut Pro, Audition, or Pro Tools. Exports the timeline as XML, EDL, AAF, or an Audition session, without the media files. |
+| `edit-talking-head-video` | Edits a single-speaker camera recording, like a vlog, tutorial, course lesson, or YouTube video. Removes retakes and filler words, tightens the pacing, and adds scene layouts, lower-thirds, b-roll, and music. |
+| `generate-video-with-voiceover` | Builds a narrated video from a script, a topic, or a voiceover recording, with no footage needed. Suits explainers, promos, product videos, short documentaries, and intros. Narrates with an AI voice or the recording and adds scene layouts, b-roll, brand colors and logo, and an optional AI avatar presenter. |
+| `edit-podcast-recording` | Edits a raw podcast or interview into a finished episode. Cuts retakes, filler words like "um," and the chatter before the show starts, switches to whoever is speaking, and adds lower-thirds plus any intro, outro, or music files provided. Works with audio-only shows and multicam or multitrack recordings. |
+| `create-clips` | Repurposes a long podcast, interview, webinar, or livestream into a batch of short clips for TikTok, Instagram Reels, and YouTube Shorts. Finds the most interesting moments, adds captions, and auto-reframes each one to vertical 9:16, square, or widescreen. Audio-only podcasts get audiograms instead. Use when someone wants to clip an episode, make shorts from a video, or pull highlights for Reels. |
+| `find-and-summarize` | Searches Descript recordings for what was said, whether that's a topic, a quote, or the moment someone mentioned something. Answers questions about a recording, summarizes episodes and meetings, pulls quotes with timestamps, and drafts show notes or chapters. It only reads and never changes a project. |
+| `translate-and-dub` | Translates a video into other languages, with a separate copy for each one. Delivers burned-in captions, an SRT subtitle file, or AI-dubbed audio with a voice picked for each speaker. |
+| `generate-an-animated-story` | Makes an animated video from a story idea, such as a movie-style trailer or an illustrated children's story. Designs the characters and locations, generates a clip for each scene in a realistic, cinematic, or illustrated style, and can add voiceover, music, and captions. |
+| `publish-project` | Publishes a finished Descript project to a share link and a downloadable video or audio file. Publishing the same composition again updates the existing link. |
+| `export-transcript` | Exports the transcript of a Descript video or podcast as TXT, Markdown, HTML, RTF, or an SRT subtitle file, with optional speaker names, markers, and timecodes. |
+| `export-timeline` | Sends a Descript edit to Premiere Pro, DaVinci Resolve, Final Cut Pro, Audition, or Pro Tools as an XML, EDL, AAF, or Audition session file. Media files aren't included. |
 
 Skills load in Cursor, Claude Code, Codex, Antigravity, and the ChatGPT app. A bare MCP connection gets the tools but not the skills.
+
+Claude Code gets a narrower set, because Descript's Claude endpoint doesn't generate images, video, music, voices, avatars, or dubs. It leaves out `generate-video-with-voiceover` and `generate-an-animated-story`. `translate-and-dub` becomes `translate-video`, which does captions and subtitles only.
 
 ### Tools
 
@@ -77,12 +79,12 @@ Add this repo as a marketplace, then install the plugin:
 /plugin install descript@descript
 ```
 
-Claude Code sets up the `descript` MCP server and finds the skills on its own.
+Claude Code sets up the `descript` MCP server on Descript's Claude endpoint and finds the skills on its own. The plugin lives in [`plugins/descript-claude/`](plugins/descript-claude/).
 
 To add only the server, without the skills:
 
 ```
-claude mcp add --transport http descript https://api.descript.com/v2/mcp
+claude mcp add --transport http descript https://api.descript.com/v2/mcp/claude
 ```
 
 ### Codex
@@ -154,6 +156,8 @@ npm run fmt     # apply formatting
 ```
 
 CI runs `npm run check` on every pull request. Within it, `npm run validate` checks the Cursor manifest, the portable and OpenAI manifest, each skill's dependencies, and that the server URL matches everywhere. `npm test` runs the validator's tests.
+
+The workflow skills in `skills/` and `plugins/descript-claude/skills/` are generated from `scripts/build-skills.mjs`. Edit that file, then run `node scripts/build-skills.mjs`. CI fails if the generated files are out of date, or if a Claude skill mentions a generative feature the Claude endpoint doesn't offer.
 
 Maintainers: [RELEASE.md](RELEASE.md) covers how direct installs ship and how to refresh the ChatGPT listing from this repo without breaking its package identity.
 

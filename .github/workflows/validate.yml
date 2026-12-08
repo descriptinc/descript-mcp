@@ -36,6 +36,9 @@ jobs:
       - name: Syntax-check scripts
         run: for f in scripts/*.mjs; do node --check "$f" && echo "ok $f"; done
 
+      - name: Skills match the generator
+        run: node scripts/build-skills.mjs --check
+
       - name: Validate Cursor plugin
         run: node scripts/validate-plugin.mjs
 

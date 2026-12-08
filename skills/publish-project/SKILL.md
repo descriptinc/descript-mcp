@@ -1,20 +1,14 @@
 ---
 name: publish-project
-description: Share a finished Descript video or podcast. Publishes the project to a shareable link and a downloadable video or audio file.
+description: Publishes a finished Descript project to a share link and a downloadable video or audio file. Publishing the same composition again updates the existing link.
 ---
 
-# Publish Project
+# Publish a project
 
-## When to use
-
-- When the user is ready to share or export a finished project
-- When they ask for a shareable link or a downloadable video/audio file
+Not for getting a link that already exists; read that from `get_project` instead.
 
 ## Instructions
 
-1. Locate the project with `search_drive` (or `list_projects` if filtering/paginating the project list), then use `get_project` to retrieve its composition IDs and any existing publishes.
-2. Confirm with the user which composition to publish if there is more than one.
-3. Confirm the user actually wants to publish before calling `publish_project`. Publishing is user-visible and republishing the same composition overwrites the previous output at the same share URL — get explicit authorization before publishing or overwriting an existing publish. The host may also surface its own approval prompt.
-4. Call `publish_project` with the project ID and composition ID. To retrieve an existing share link without republishing, read it from `get_project` instead of calling `publish_project`.
-5. Wait for publishing to finish by polling `wait_for_job` with the returned `job_id` and `wait_seconds: 20` until the job is terminal. A timeout (`-32001`) or a `still_running` wait status means it is still going — poll the same `job_id` again, never re-publish.
-6. Report the `share_url` and `download_url` from the completed job back to the user exactly as returned — do not edit or shorten them.
+- Find the project with `search_drive`. If it has more than one composition, ask which to publish. Clips and translations each live in their own composition, so publish each one the user wants.
+- Ask before publishing. Publishing the same composition again replaces what's at its share link.
+- Call `publish_project`, wait with `wait_for_job` using `wait_seconds: 20` (call again if the client times out), and give the user the `share_url` and `download_url` exactly as returned.

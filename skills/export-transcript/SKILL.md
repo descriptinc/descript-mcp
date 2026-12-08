@@ -1,19 +1,14 @@
 ---
 name: export-transcript
-description: Get a transcript or subtitles from a Descript video or podcast. Exports TXT, Markdown, HTML, RTF, or an SRT subtitle file, with optional speaker labels, markers, and timecodes.
+description: Exports the transcript of a Descript video or podcast as TXT, Markdown, HTML, RTF, or an SRT subtitle file, with optional speaker names, markers, and timecodes.
 ---
 
-# Export Transcript
+# Export a transcript
 
-## When to use
-
-- When the user wants the spoken text of a project as a transcript
-- When they ask for captions or a written record of a composition
+Not for answering questions about what was said (use find-and-summarize).
 
 ## Instructions
 
-1. Locate the project with `search_drive` (or `list_projects` if filtering/paginating the project list), then use `get_project` to retrieve its composition IDs.
-2. If the project has more than one composition, confirm which one and pass its `composition_id` explicitly.
-3. Call `export_transcript` with the project ID, composition ID, and a `format` (`txt`, `markdown`, `html`, `rtf`, or `srt`). Use `include_speaker_labels`, `include_markers`, and `timecodes` if the user asks for them.
-4. `export_transcript` is synchronous — it returns the transcript content directly in the response. There is no `job_id`; do not call `wait_for_job`.
-5. Give the returned transcript content to the user in the requested format.
+- Find the project with `search_drive`. If it has more than one composition, ask which one.
+- Call `export_transcript`. Use `srt` for subtitles and `txt` or `markdown` for reading; add speaker labels, markers, or timecodes only if the user asks.
+- Give the user the full text it returns. Don't summarize or shorten it.

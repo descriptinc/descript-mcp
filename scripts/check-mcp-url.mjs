@@ -2,11 +2,13 @@
 
 // Asserts the MCP server URL is identical everywhere it appears:
 // mcp.json, the docs, and the base64-encoded Cursor deep link in the README.
+// The Claude Code plugin under plugins/descript-claude/ uses the Claude endpoint instead.
 
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 
 const EXPECTED = "https://api.descript.com/v2/mcp";
+const CLAUDE_EXPECTED = "https://api.descript.com/v2/mcp/claude";
 const URL_PATTERN = /https?:\/\/[a-z0-9.-]*api\.descript\.com[^\s)`"']*/g;
 
 const errors = [];
@@ -15,6 +17,9 @@ const errors = [];
 const mcpJson = JSON.parse(readFileSync("mcp.json", "utf8"));
 const mcpUrl = mcpJson?.mcpServers?.descript?.url;
 if (mcpUrl !== EXPECTED) errors.push(`mcp.json url is ${mcpUrl}`);
+
+const claudeMcpUrl = JSON.parse(readFileSync("plugins/descript-claude/mcp.json", "utf8"))?.mcpServers?.descript?.url;
+if (claudeMcpUrl !== CLAUDE_EXPECTED) errors.push(`plugins/descript-claude/mcp.json url is ${claudeMcpUrl}`);
 
 const registry = JSON.parse(readFileSync("server.json", "utf8"));
 if (
@@ -40,13 +45,15 @@ if (!deepLink) {
 }
 
 // 3. Every tracked file: any api.descript.com URL must be exactly EXPECTED
+//    or CLAUDE_EXPECTED, and only CLAUDE_EXPECTED under plugins/descript-claude/
 const tracked = execFileSync("git", ["ls-files", "-z"]).toString().split("\0").filter(Boolean);
 for (const file of tracked) {
   if (file === "scripts/check-mcp-url.mjs") continue;
   const text = readFileSync(file, "utf8");
   const urls = (text.match(URL_PATTERN) ?? []).map((u) => u.replace(/[.,;:]+$/, ""));
   for (const url of new Set(urls)) {
-    if (url !== EXPECTED) errors.push(`${file}: unexpected server URL ${url}`);
+    const allowed = file.startsWith("plugins/descript-claude/") ? [CLAUDE_EXPECTED] : [EXPECTED, CLAUDE_EXPECTED];
+    if (!allowed.includes(url)) errors.push(`${file}: unexpected server URL ${url}`);
   }
 }
 

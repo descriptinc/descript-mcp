@@ -1,0 +1,31 @@
+{
+  "name": "descript",
+  "version": "1.2.0",
+  "description": "Edit with Underlord, cut clips, translate captions, publish share links, and export transcripts or Premiere/Resolve timelines — from Claude.",
+  "author": {
+    "name": "Descript",
+    "email": "support@descript.com"
+  },
+  "homepage": "https://www.descript.com/mcp",
+  "repository": "https://github.com/descriptinc/descript-mcp",
+  "license": "Apache-2.0",
+  "keywords": [
+    "descript",
+    "underlord",
+    "video",
+    "audio",
+    "media",
+    "editing",
+    "transcription",
+    "transcript",
+    "captions",
+    "export",
+    "premiere",
+    "resolve",
+    "publish",
+    "oauth",
+    "ai",
+    "mcp"
+  ],
+  "mcpServers": "./mcp.json"
+}
