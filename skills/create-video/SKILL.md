@@ -19,8 +19,8 @@ description: Create a new Descript video project from media files or URLs and op
    - **Direct file upload** — set `content_type` (MIME type) and `file_size` (bytes) instead of `url`. See "Uploading local files" below.
    - **Empty project** — pass `add_media: {}` with just `project_name`.
 3. `import_media` returns immediately with a `job_id`, `project_id`, and `project_url`. Show the `project_url` to the user. If you requested a direct upload, finish the upload (below) before waiting.
-4. Wait for the import: poll `wait_for_job` with the `job_id` and `wait_seconds: 20` until the job is terminal, surfacing `progress.label`/`percent` after each poll. A timeout (`-32001`) or a `still_running` wait status means it is still going — poll the same `job_id` again, never re-import.
-5. If the user wants edits (trimming, captions, filler-word removal, and so on), call `prompt_project_agent` with the new `project_id` and a natural-language description, then poll `wait_for_job` the same way.
+4. Wait for the import: call `wait_for_job` with the `job_id`, leaving `wait_seconds` unset, and show `progress.label` while it runs. A `still_running` wait status means it is still going: call `wait_for_job` again with the same `job_id` until `job_state` is `"stopped"` or `"cancelled"`, then check `result.status`. Never re-import.
+5. If the user wants edits (trimming, captions, filler-word removal, and so on), call `prompt_project_agent` with the new `project_id` and a natural-language description, then wait with `wait_for_job` the same way.
 6. Use `get_project` to confirm the final state and report what was created. If the user wants to publish, use the publish-project skill.
 
 ## Uploading local files
