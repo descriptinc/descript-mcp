@@ -1,93 +1,104 @@
-# Descript MCP
+<p align="center">
+  <a href="https://www.descript.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/descript-logo-dark.svg">
+      <img src="assets/descript-logo.svg" alt="Descript" width="220">
+    </picture>
+  </a>
+</p>
 
-Edit video and audio by editing text. Import media, create projects, and use AI to edit — all from your agent.
+<h1 align="center">Descript MCP</h1>
 
-## What's included
+<p align="center"><b>Transcribe, edit, clean up, and clip videos and podcasts</b></p>
 
-### MCP Server
+<p align="center">
+  <a href="#connect-descript-to-claude-chatgpt-or-any-ai-assistant">Connect</a> ·
+  <a href="#what-you-can-do-with-descript-mcp">Use cases</a> ·
+  <a href="#descript-mcp-tools">Tools</a> ·
+  <a href="#faq">FAQ</a> ·
+  <a href="https://help.descript.com/developers/mcp/overview">Developer docs</a>
+</p>
 
-Connects to the [Descript API](https://www.descript.com/api) over MCP, giving agents access to:
+Descript MCP is the official [Model Context Protocol](https://modelcontextprotocol.io) server for [Descript](https://www.descript.com), the video and podcast editor used by more than 6 million creators and teams. Connect it to Claude, ChatGPT, Cursor, Codex, or any other MCP client, and you direct the edit from your AI assistant.
 
-- **Discover** — `search_drive` finds projects, folders, media, layout packs, and transcript matches across the connected Drive; `list_projects` / `get_project` inspect projects and their compositions, media, and metadata; `list_folders` / `get_drive_info` browse folders and inspect a Drive
-- **Import** — `import_media` (via URL or direct file upload), `import_drive_media` (from a connected Google Drive), `file_upload_ui` (direct file uploads)
-- **Edit** — `prompt_project_agent` edits with Underlord, our AI co-editor, using natural language (trim, add captions, remove filler words, and so much more)
-- **Publish** — `publish_project` publishes a composition as a shareable link and exported video or audio
-- **Export** — `export_transcript` exports a project's transcript; `export_timeline` exports a Premiere Pro / DaVinci Resolve timeline
-- **Jobs** — `wait_for_job` / `list_jobs` / `cancel_job` track and manage async jobs; `report_upload_status` reports direct-upload progress
+Describe what you want: clean up a podcast episode, cut an interview down to its best moments, or turn a webinar into short social clips for TikTok, Reels, and YouTube Shorts. Descript can transcribe recordings, remove filler words and retakes, improve audio, add captions, and apply brand styles. Then publish the video, export captions or a Premiere/Resolve timeline, or open the project in the Descript editor to finish by hand.
 
-Full tool reference and auth details: [Descript MCP docs](https://www.descript.com/mcp).
+- **Server URL:** `https://api.descript.com/v2/mcp` (Claude clients use `https://api.descript.com/v2/mcp/claude`)
+- **Sign-in:** OAuth with your Descript account. No API token.
+- **Hosting:** Descript hosts the server. Nothing runs on your machine.
+- **Docs:** [descript.com/mcp](https://www.descript.com/mcp) and the [developer docs](https://help.descript.com/developers/mcp/overview)
 
-### Rules / context
+## Key features
 
-Bundles a `descript-workflows` rule with best practices for working with the Descript tools: find items with `search_drive` (or paginate projects with `list_projects`) before editing, inspect with `get_project`, pass media URLs to `import_media` as-is, use `prompt_project_agent` for natural-language edits, and always follow the async tools (`import_media`, `prompt_project_agent`, `publish_project`) with `wait_for_job`.
+- **Edit video by transcript:** Cut a section by what was said, trim an intro, or remove a retake.
+- **Clean up audio:** Remove filler words and long pauses or silences, and reduce background noise.
+- **Style videos and screen recordings:** Apply branded layouts, add titles, lower thirds, and text overlays, or drop in B-roll and automatic captions.
+- **Add background music and sound effects:** Put music under an intro, fade it as the speaker starts, or add stock sound effects.
+- **Search recordings and prep episodes:** Find videos in your Descript drive, summarize transcripts, add chapter markers, draft show notes, and create YouTube thumbnails.
+- **Publish and export:** Create a shareable video link, export SRT subtitles, or send an editable timeline to Premiere Pro, DaVinci Resolve, or Final Cut Pro.
 
-The rule is Cursor-format (`rules/descript-workflows.mdc`). Antigravity reads the same guidance from `AGENTS.md` at the repo root. Claude Code has no rules concept, so it relies on the bundled skills for the same workflows.
+## Connect Descript to Claude, ChatGPT, or any AI assistant
 
-### Skills
+| Assistant         | How to connect                                                                                                                                                                                                                                                                                                                                                                                                            |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Claude**        | Add Descript from the [Claude connector directory](https://claude.com/connectors/descript). [Guide](https://help.descript.com/api-and-mcp/mcp-claude)<br>The directory connector doesn't include Descript's generative tools (AI voice, image, and video). To use those in Claude, add Descript as a [custom connector](https://help.descript.com/api-and-mcp/mcp-custom) with the URL `https://api.descript.com/v2/mcp`. |
+| **ChatGPT**       | Add Descript from the [ChatGPT app directory](https://chatgpt.com/apps/descript/asdk_app_69f0dc45f6048191876c14c1016fe778). [Guide](https://help.descript.com/api-and-mcp/mcp-chatgpt)                                                                                                                                                                                                                                    |
+| **Claude Code**   | `/plugin marketplace add descriptinc/descript-mcp` then `/plugin install descript@descript`                                                                                                                                                                                                                                                                                                                               |
+| **Codex**         | `codex plugin marketplace add descriptinc/descript-mcp --ref main` then `codex plugin add descript@descript`                                                                                                                                                                                                                                                                                                              |
+| **Cursor**        | Add this plugin from the Cursor plugin marketplace, or point Cursor at this repository                                                                                                                                                                                                                                                                                                                                    |
+| **Antigravity**   | Open this repo as a workspace, and add the server to your MCP config                                                                                                                                                                                                                                                                                                                                                      |
+| **Anything else** | Add a remote MCP server with the URL `https://api.descript.com/v2/mcp`. [Guide](https://help.descript.com/api-and-mcp/mcp-custom)                                                                                                                                                                                                                                                                                         |
 
-- **create-video** — Create a new project from media files or URLs
-- **edit-project** — Edit an existing project using AI-powered natural language
-- **publish-project** — Publish a composition to create a shareable link and exported video or audio file
-- **export-transcript** — Export a project's transcript as a downloadable file
-- **export-timeline** — Export a project's timeline for Premiere Pro or DaVinci Resolve
+In Claude Code, Codex, and Cursor, Descript installs as a plugin: the MCP server plus guidance the agent loads on its own. That guidance is the skills in [`skills/`](skills) for jobs like editing, publishing, and exporting, and a Cursor rule in [`rules/`](rules). [`AGENTS.md`](AGENTS.md) has the same guidance for agents that read it.
 
-## Setup
+### Connect Descript to Claude Code
 
-The Descript MCP authenticates with OAuth — no API token. On first connection you sign in to Descript and pick the [Drive](https://help.descript.com/descript-tour/drive-view) the agent can access. To switch Drives later, log out of Descript on the web and reconnect.
-
-Install from an official marketplace listing only: let it register the server, sign in with OAuth, pick a Drive, then confirm the connection with `get_drive_info`. Don't also add a second, custom Descript MCP server by hand — a duplicate connection means conflicting sessions.
-
-Every MCP client points at the same remote server:
-
-```
-https://api.descript.com/v2/mcp
-```
-
-Quick-install steps differ by harness.
-
-### Cursor
-
-This repo is a Cursor plugin, so installing it brings the MCP server, the `descript-workflows` rule, and the skills together.
-
-1. Add this plugin to Cursor (from the plugin marketplace, or by pointing Cursor at this repository).
-2. Cursor registers the `descript` MCP server, rule, and skills.
-3. When the server first connects, sign in to Descript and choose a Drive.
-
-One-click alternative: open **Settings → Descript MCP** in the Descript app and use the **Cursor** connect button, or install the MCP server with a deep link:
-
-```
-cursor://anysphere.cursor-deeplink/mcp/install?name=Descript&config=eyJ1cmwiOiJodHRwczovL2FwaS5kZXNjcmlwdC5jb20vdjIvbWNwIn0=
-```
-
-The deep link installs only the MCP server; the rule and skills come from the plugin.
-
-### Claude Code
-
-This repo is also a Claude Code plugin, so installing it brings the MCP server and the skills together. Add the repo as a marketplace, then install the plugin:
+This repo is a Claude Code plugin. Installing it adds the MCP server and the skills:
 
 ```
 /plugin marketplace add descriptinc/descript-mcp
 /plugin install descript@descript
 ```
 
-Claude Code registers the `descript` MCP server and auto-discovers the skills. Claude clients use the Claude endpoint, `https://api.descript.com/v2/mcp/claude`, the same one as the Claude directory connector. When the server first connects, sign in to Descript and choose a Drive.
-
-If you only want the server without the skills, add it on its own:
+To add only the server, without the skills:
 
 ```
 claude mcp add --transport http descript https://api.descript.com/v2/mcp/claude
 ```
 
-The `descript-workflows` rule is Cursor-format and does not load in Claude Code; the same guidance is carried by the bundled skills.
+### Connect Descript to Codex
 
-### Antigravity
+This repo is a Codex plugin marketplace whose single plugin, `descript`, is the repo root. Installing it adds the MCP server and the skills:
 
-Google's [Antigravity](https://antigravity.google) reads project context straight from this repo — no install step. Open the repo as your Antigravity workspace and it picks up the `AGENTS.md` workflow guidance at the root. Antigravity also reads the same `SKILL.md` format as Claude Code, so the bundled skills apply there too.
+```
+codex plugin marketplace add descriptinc/descript-mcp --ref main
+codex plugin add descript@descript
+```
 
-The MCP server is added separately, in Antigravity's own config. Antigravity does not reliably load an MCP server from a repo-committed file — project-local `mcpServers` are currently discovered but ignored, so the server has to live in the user-level config, added through the UI:
+To update a GitHub-sourced install:
 
-1. In the Agent panel, open the `...` (Additional Options) menu → **MCP Servers** → **Manage MCP Servers** → **View raw config**.
-2. Add the `descript` server under `mcpServers`. Antigravity uses the `serverUrl` key for remote HTTP servers (not `url`):
+```
+codex plugin marketplace upgrade descript
+```
+
+From a local checkout, pass its absolute path to `codex plugin marketplace add` instead. `git pull` in the checkout does not refresh the installed copy; reinstall the plugin after updating.
+
+### Connect Descript to Cursor
+
+This repo is a Cursor plugin. Installing it adds the MCP server, the `descript-workflows` rule, and the skills. Add it from the Cursor plugin marketplace, or point Cursor at this repository.
+
+To add only the server, open **Settings → Descript MCP** in the Descript app and use the **Cursor** button, or use this deep link:
+
+```
+cursor://anysphere.cursor-deeplink/mcp/install?name=Descript&config=eyJ1cmwiOiJodHRwczovL2FwaS5kZXNjcmlwdC5jb20vdjIvbWNwIn0=
+```
+
+### Connect Descript to Antigravity
+
+Google's [Antigravity](https://antigravity.google) reads `AGENTS.md` and the skills from this repo when you open it as a workspace. The MCP server is added in Antigravity's user-level config, because project-local `mcpServers` are discovered but ignored:
+
+1. In the Agent panel, open the `...` menu → **MCP Servers** → **Manage MCP Servers** → **View raw config**.
+2. Add the server under `mcpServers`. Antigravity uses the `serverUrl` key for remote servers, not `url`:
 
    ```json
    {
@@ -99,78 +110,128 @@ The MCP server is added separately, in Antigravity's own config. Antigravity doe
    }
    ```
 
-3. Save, then reconnect. When the server first connects, sign in to Descript and choose a Drive.
+3. Save, then reconnect and sign in.
 
-The raw config file lives under your home directory (`~/.gemini/config/mcp_config.json` on recent builds; older builds used `~/.gemini/antigravity/mcp_config.json`) — using **View raw config** avoids depending on the exact path.
+### Connect Descript to any other MCP client
 
-### Codex
-
-This repo is a Codex plugin marketplace (`.agents/plugins/marketplace.json`) whose single plugin, `descript`, is the repo root. Installing it brings the `descript` MCP server (from `mcp.json`) and the skills together.
-
-From GitHub, add the marketplace, then install the plugin:
+Any client that supports remote MCP servers with OAuth works. Add a remote (HTTP) server with this URL:
 
 ```
-codex plugin marketplace add descriptinc/descript-mcp --ref main
-codex plugin add descript@descript
+https://api.descript.com/v2/mcp
 ```
 
-From a local checkout, add the marketplace by its absolute path, then install the same way:
+If your client is configured with an `mcpServers` JSON file, use the same URL:
 
+```json
+{
+  "mcpServers": {
+    "descript": {
+      "url": "https://api.descript.com/v2/mcp"
+    }
+  }
+}
 ```
-codex plugin marketplace add /absolute/path/to/checkout
-codex plugin add descript@descript
-```
 
-To update a GitHub-sourced install, refresh the marketplace's Git snapshot:
+Full steps: [Connect Descript to any AI assistant](https://help.descript.com/api-and-mcp/mcp-custom).
 
-```
-codex plugin marketplace upgrade descript
-```
+## What you can do with Descript MCP
 
-Running `git pull` in a local checkout changes the files on disk but does not by itself refresh the plugin copy Codex has installed; reinstall the plugin after updating the checkout.
+Common jobs, each with an example request and what Descript does.
 
-The plugin authenticates on install: sign in to Descript and choose the [Drive](https://help.descript.com/descript-tour/drive-view) the agent can access. To switch Drives later, log out of Descript on the web and reconnect.
+| Use case                                   | Example request                                                                                                                                                                                                                                               |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Clean up a podcast or interview**        | "Take out the ums and the retakes, tighten the pauses, and fix the audio."<br>Removes filler words, false starts, retakes, and long pauses, and cleans up the audio with Studio Sound.                                                                        |
+| **Turn a long video into short clips**     | "Pull the five best moments from this webinar and make each one a Reel."<br>Finds the strongest moments, cuts each into its own clip, reframes it to vertical, and adds captions.                                                                             |
+| **Cut a recording down to its highlights** | "Find the best three minutes of this interview. Keep the part about pricing."<br>Reads the transcript to find the moments worth keeping, cuts the rest, and builds the shorter version as a new composition so the original stays intact.                     |
+| **Transcribe audio or video**              | "Transcribe these two calls and label who's speaking."<br>Transcribes a file or a link with speaker labels, and returns the text in chat or as txt, markdown, html, rtf, or srt.                                                                              |
+| **Add captions and subtitles**             | "Add captions, then add Portuguese subtitles. Keep the original audio."<br>Adds captions and translates subtitles into another language.                                                                                                                      |
+| **Fix how a video looks**                  | "Replace my background, fix my eye line, and brighten the shot."<br>Replaces the background with Green Screen, corrects your gaze with Eye Contact, and adjusts color and lighting.                                                                           |
+| **Make a video look on brand**             | "Put this in our brand layout, add a title card and lower thirds for each speaker, and cover the slow part with B-roll."<br>Applies your layouts, fonts, and colors from Brand Studio, and adds titles, lower thirds, text overlays, and stock B-roll.        |
+| **Create a video from a script**           | "Turn this script into a 45-second vertical video with a voiceover, footage, and captions."<br>Generates a voiceover with an AI speaker, generates images or video where you have no footage, pulls in stock media, and assembles it with captions and music. |
+| **Search everything you've recorded**      | "Which calls mentioned the refund policy?" or "Find the episode where we talked about burnout."<br>Searches your whole Descript drive by name or by what was said, and links straight to each result.                                                         |
+| **Publish and hand off**                   | "Publish it and send me the link, then export a timeline for Premiere Pro."<br>Publishes a shareable link and a video file, or exports a timeline for Premiere Pro, DaVinci Resolve, or Final Cut Pro.                                                        |
 
-If you only want the tools without the skills, add just the bare MCP server pointed at `https://api.descript.com/v2/mcp` with OAuth. Install the complete plugin **or** add the bare server — not both. A second, hand-added Descript server alongside the plugin's means two connections and conflicting sessions.
+## Descript MCP tools
 
-### Other MCP clients
+Your assistant picks the right tool for each request. This is the set it picks from. Editing runs through Underlord, Descript's AI co-editor. Tools that start work return a `job_id`, and `wait_for_job` reports progress and the result.
 
-Any other MCP client works by adding the remote server on its own — a remote (HTTP) server pointed at `https://api.descript.com/v2/mcp` with OAuth. See [Connect Descript to any AI assistant](https://help.descript.com/api-and-mcp/mcp-custom) for the general flow. The `descript-workflows` rule and the skills in this repo are harness-specific bundle content and don't travel with a bare MCP connection.
+| Job                    | Tools                                                                                                                                                           |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Edit and create**    | `prompt_project_agent` (any edit, in plain language), `create_social_clips`                                                                                     |
+| **Transcribe**         | `transcribe_audio_video`, `export_transcript` (txt, markdown, html, rtf, srt)                                                                                   |
+| **Bring media in**     | `import_media` (URL or upload), `import_drive_media` (into the drive's media library)                                                                           |
+| **Publish and export** | `publish_project` (share link plus a video or audio file), `export_timeline` (Premiere Pro, DaVinci Resolve, Final Cut Pro, Pro Tools, Logic, Audition, Reaper) |
+| **Find things**        | `search_drive`, `list_projects`, `get_project`, `list_folders`, `get_drive_info`                                                                                |
+| **Track work**         | `wait_for_job`, `list_jobs`, `cancel_job`, `report_upload_status`                                                                                               |
+| **Send feedback**      | `send_feedback`                                                                                                                                                 |
 
-### Claude and ChatGPT
+The full reference is in the [developer docs](https://help.descript.com/developers/mcp/overview). The list varies a little by client. Clients that render MCP Apps, such as ChatGPT, can also show a Descript panel for uploading files (`open_descript`). For the exact list in your client, ask the server: its `tools/list` response is the source of truth.
 
-Descript ships official connectors in both directories — no server URL needed:
+## FAQ
 
-- **Claude** — add **Descript** from the [Anthropic connector directory](https://claude.ai/directory/connectors/descript). See [Connect Descript to Claude](https://help.descript.com/api-and-mcp/mcp-claude).
-- **ChatGPT** — add the Descript app from the [ChatGPT app marketplace](https://chatgpt.com/apps/descript/asdk_app_69f0dc45f6048191876c14c1016fe778). See [Connect Descript to ChatGPT](https://help.descript.com/api-and-mcp/mcp-chatgpt).
+### When should I use Descript MCP?
 
-### Official sources
+Use Descript MCP when the task involves a recording of people talking: a podcast, interview, webinar, meeting, talk to camera, or screen recording. It also fits when the visuals don't exist yet. Descript can generate images and video, add stock B-roll, titles, and layouts, and build a video from a script.
 
-Only the published server endpoints (`https://api.descript.com/v2/mcp`, and `https://api.descript.com/v2/mcp/claude` for Claude clients) and Descript's official marketplace listings — the ChatGPT app, the Claude connector, and the Cursor plugin linked above — are official. Any other listing, connector, or fork is not affiliated with or endorsed by Descript.
+Typical requests: transcribe a recording, remove filler words and silences, cut a video down, make social clips, add captions or subtitles, clean up audio, add B-roll or music, find a recording by what was said, publish a link, or export a timeline.
 
-## Requirements
+- **Descript edits by transcript.** Descript ties every word to its place in the audio and video, so "cut the part about pricing" is an exact edit.
+- **One connection covers the whole job.** Import, transcribe, edit, caption, clip, publish, and export all run through the same server.
+- **Nothing to install or host.** Descript runs the server and does the processing. You need no local setup and no API key.
+- **Descript keeps the context of an edit.** Descript keeps the conversation for each project, so "make it shorter" works without repeating the brief.
+- **There's a full editor behind every edit.** Every edit lands in a Descript project. Open it in the Descript editor to keep working by hand, with the script, timeline, and scene tools.
+- **Descript can make what you don't have.** Descript can generate voiceover, images, and video, and has a premium, royalty-free stock library.
+- **Descript hands off cleanly.** You get a shareable file or web link, a transcript or subtitle export, or a timeline for Premiere Pro, DaVinci Resolve, or Final Cut Pro.
+- **Descript works in the assistant you already use.** The same server runs in Claude, ChatGPT, Claude Code, Codex, Cursor, and any other MCP client.
 
-- A [Descript](https://www.descript.com) account
-- An agent harness with MCP support
+### Is this the official Descript MCP server?
 
-## Development
+Yes. Descript publishes and hosts it. The official sources are the endpoints `https://api.descript.com/v2/mcp` and `https://api.descript.com/v2/mcp/claude`, this repository, and the listings under [Connect Descript to Claude, ChatGPT, or any AI assistant](#connect-descript-to-claude-chatgpt-or-any-ai-assistant). Any other listing, connector, or fork is not affiliated with or endorsed by Descript.
+
+### Do I need an API key to use Descript MCP?
+
+No. Descript MCP uses OAuth: you sign in to Descript in a browser and choose a drive. Descript also has a separate [REST API](https://www.descript.com/api), and that one does use an API token. See the [developer docs](https://help.descript.com/developers/mcp/overview).
+
+### What is the difference between Descript MCP and the Descript API?
+
+Descript MCP is for AI assistants: connect it once, then ask for edits in a chat. The [Descript API](https://www.descript.com/api) is for code you write yourself, like scripts and backend integrations. Both work on the same projects in your drive, and both are covered in the [developer docs](https://help.descript.com/developers/mcp/overview).
+
+### Do I need to install or run anything to use Descript MCP?
+
+No. Descript MCP is a remote server that Descript hosts. This repository holds the plugin manifests, skills, and rule. There is no server code here.
+
+### Which AI assistants work with Descript MCP?
+
+Claude, ChatGPT, Claude Code, Codex, Cursor, Antigravity, and any other MCP client that supports remote servers with OAuth.
+
+### What does Descript MCP cost?
+
+Descript MCP is included with every Descript plan. Edits use your plan's AI credits, and you can buy more if you run out. See [Descript pricing](https://www.descript.com/pricing).
+
+### Where do edits made through Descript MCP go?
+
+Into projects in your Descript drive. Every edit comes back with a project link you can open in Descript.
+
+### How do I switch drives or disconnect Descript?
+
+To switch drives, log out of Descript on the web and reconnect. To disconnect, remove the connector or plugin in your assistant.
+
+### How do I report a problem with Descript MCP?
+
+Ask your assistant to send feedback to Descript; it uses the `send_feedback` tool. Or contact [Descript support](https://help.descript.com). For security issues, follow [SECURITY.md](SECURITY.md).
+
+## For maintainers
 
 ```
 npm install
-npm run check   # lint, format check, and plugin validation
+npm run check   # lint, format check, tests, and plugin validation
 npm run fmt     # apply formatting
 ```
 
-CI runs the same checks on every pull request. `npm run validate` covers the Cursor manifest, the portable / OpenAI manifest and skill dependencies, and MCP endpoint consistency; `npm test` runs the validator's regression tests; `npm run check` runs lint, format checks, tests, and validation.
+CI runs the same checks on every pull request. [RELEASE.md](RELEASE.md) covers how the ChatGPT listing is refreshed from this repo, how direct installs ship, and how the MCP Registry listing is published.
 
-Maintainers: see [RELEASE.md](RELEASE.md) for how the OpenAI (ChatGPT) listing is refreshed from this repo and how direct installs ship, including the package-identity rules.
-
-This repository is source-available under the included license. We are not currently accepting external code contributions or pull requests.
+This repository is source-available under the included license. We aren't accepting outside code contributions or pull requests right now.
 
 ## License and legal
 
-Licensed under the [Apache License 2.0](LICENSE).
-
-Descript's names, logos, and brand features are trademarks — see [TRADEMARKS.md](TRADEMARKS.md) for what you may and may not do with them.
-
-Use of the hosted Descript MCP server and API is subject to Descript's [Terms of Service](https://www.descript.com/terms).
+Licensed under the [Apache License 2.0](LICENSE). Descript's names, logos, and brand features are trademarks; see [TRADEMARKS.md](TRADEMARKS.md). Use of the hosted Descript MCP server and API is subject to Descript's [Terms of Service](https://www.descript.com/terms).
