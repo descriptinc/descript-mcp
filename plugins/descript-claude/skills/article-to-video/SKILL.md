@@ -28,5 +28,5 @@ If the user has images, a logo, or b-roll to include, import them with `import_m
 Send any change the user wants to Underlord with `prompt_project_agent` on the same project and `conversation_id`. Then offer to:
 
 - Change the caption style or the text overlays.
-- Add translated captions with translate-video.
+- Add translated captions with translate-subtitles-audio.
 - Share it with publish-project.

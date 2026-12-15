@@ -1,5 +1,5 @@
 ---
-name: translate-video
+name: translate-subtitles-audio
 description: Translates a video's captions into other languages, burned in or as an SRT file, and keeps the original audio. Use when someone says "add Spanish subtitles" or "make a Spanish version."
 ---
 

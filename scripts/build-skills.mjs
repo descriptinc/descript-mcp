@@ -207,7 +207,7 @@ const SKILLS = [
         ],
     },
     {
-        name: v("translate-subtitles-audio", "translate-video"),
+        name: "translate-subtitles-audio",
         lead: "A translation request often leaves out who will watch and how, so a few things are worth understanding before you start.",
         done: "Name each language's composition.",
         title: v("Translate and dub a video", "Translate a video"),
