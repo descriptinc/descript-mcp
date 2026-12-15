@@ -1,6 +1,6 @@
 interface:
   display_name: "Generate an animated story"
-  short_description: "Generate an animated video from a story"
+  short_description: "Generate an animated video from a story idea"
   icon_small: "./assets/logo.svg"
   icon_large: "./assets/logo.svg"
   brand_color: "#651A39"
