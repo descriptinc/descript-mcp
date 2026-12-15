@@ -35,7 +35,8 @@
     "audio cleanup",
     "repurpose media",
     "text to video",
-    "text to speech"
+    "text to speech",
+    "audiogram"
   ],
   "category": "integrations",
   "logo": "assets/logo.svg",
