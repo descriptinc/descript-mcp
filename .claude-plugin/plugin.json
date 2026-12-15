@@ -30,7 +30,12 @@
     "b-roll",
     "voiceover",
     "avatar",
-    "explainer"
+    "explainer",
+    "remove filler words",
+    "audio cleanup",
+    "repurpose media",
+    "text to video",
+    "text to speech"
   ],
   "mcpServers": "./mcp.json"
 }

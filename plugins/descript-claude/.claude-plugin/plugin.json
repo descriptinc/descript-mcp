@@ -29,7 +29,10 @@
     "audiogram",
     "article to video",
     "explainer",
-    "premiere"
+    "premiere",
+    "remove filler words",
+    "audio cleanup",
+    "repurpose media"
   ],
   "mcpServers": "./mcp.json"
 }
