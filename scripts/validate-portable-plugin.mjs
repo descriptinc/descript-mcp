@@ -67,6 +67,14 @@ const MARKETPLACE_PLUGIN_KEYS = new Set(["name", "source", "policy", "category"]
 const len = (s) => Array.from(s).length;
 const isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 
+async function isFile(p) {
+  try {
+    return (await fs.stat(p)).isFile();
+  } catch {
+    return false;
+  }
+}
+
 async function pathExists(p) {
   try {
     await fs.access(p);
@@ -265,7 +273,7 @@ export async function validatePortablePlugin(root) {
           if (icon === undefined) continue;
           if (
             !isSafeRootRelative(icon) ||
-            !(await pathExists(path.join(root, "skills", skill, icon)))
+            !(await isFile(path.join(root, "skills", skill, icon)))
           ) {
             err(`${where} "${key}" must be a file path inside skills/${skill} (found "${icon}").`);
           }
@@ -342,9 +350,37 @@ export async function validatePortablePlugin(root) {
     }
   }
 
+  // The Claude Code plugin ships its own skill set.
+  const claudeSkillsDir = path.join(root, "plugins", "descript-claude", "skills");
+  if (await pathExists(claudeSkillsDir)) {
+    const claudeSkills = (await fs.readdir(claudeSkillsDir, { withFileTypes: true }))
+      .filter((e) => e.isDirectory())
+      .map((e) => e.name);
+    for (const skill of claudeSkills) {
+      const skillMd = path.join("plugins", "descript-claude", "skills", skill, "SKILL.md");
+      let fm = null;
+      try {
+        fm = parseFrontmatter(await fs.readFile(path.join(root, skillMd), "utf8"));
+      } catch {
+        err(`missing ${skillMd}.`);
+        continue;
+      }
+      if (fm === null) err(`${skillMd} is missing YAML frontmatter.`);
+      else {
+        if (fm.name !== skill)
+          err(`${skillMd} frontmatter "name" must be "${skill}" (found "${fm.name}").`);
+        if (!fm.description) err(`${skillMd} frontmatter "description" is required.`);
+      }
+    }
+  }
+
   // Versions stay in lockstep with the harness-specific manifests.
   if (typeof manifest?.version === "string") {
-    for (const rel of [".claude-plugin/plugin.json", ".cursor-plugin/plugin.json"]) {
+    for (const rel of [
+      ".claude-plugin/plugin.json",
+      ".cursor-plugin/plugin.json",
+      "plugins/descript-claude/.claude-plugin/plugin.json",
+    ]) {
       if (!(await pathExists(path.join(root, rel)))) continue;
       const m = await readJson(rel);
       if (m && m.version !== manifest.version) {

@@ -23,7 +23,7 @@ Follow the branch that matches what the user asked for.
 
 1. Publish straight away when the composition has no share link yet, or when the user asked to update the one it has. They've already asked, so a second confirmation adds nothing.
 2. If the composition has a share link from before this conversation and the user didn't mention updating it, tell them that publishing replaces what's at that link, and confirm once. People who already have the link would see the new version, which the user may not expect.
-3. Call `publish_project`, then wait for it with `wait_for_job`.
+3. Call `publish_project`, then wait for it with `wait_for_job`. If the user said who should see the video, pass the matching `access_level`: `public`, `unlisted`, `drive`, or `private`. Otherwise a first publish uses the drive's default.
 
 ### Keep editing in another app
 
@@ -32,5 +32,5 @@ Follow the branch that matches what the user asked for.
 
 ## Finish
 
-- After publishing, give the user the `share_url` and `download_url` exactly as they come back, and name the project and composition you published.
+- After publishing, give the user the `share_url` and `download_url` exactly as they come back, name the project and composition you published, and say who can see the link. `get_project` lists each publish's `access_level`.
 - After a timeline export, give the user the `download_url`. Tell them the link expires soon, and remind them to send the original media files with it.
