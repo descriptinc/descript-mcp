@@ -22,16 +22,14 @@ Then call `list_projects` with `created_by: "me"`, sorted by `last_viewed_at`, w
    1. Transcribe and clean up my recording: remove the filler words, long pauses, and retakes
    2. Cut my video into captioned clips for TikTok, Reels, or Shorts
    3. Edit my footage into a 30-second video with captions and music
-3. Ask them to reply with a number. A starter on their own project needs nothing more. For the others, ask them to add the recording they want to work on; share a link to it, or upload it in the Descript panel you can open for them with `open_descript`. If they don't have a recording on hand, give them other ways to start: use a recording that's already in Descript, if they have one, or describe a video, like an explainer from a script or an animated story, and Underlord creates the script, music, and b-roll and visuals.
-4. Get the recording into Descript, using the first of these that works. If they want a video made from scratch, skip this step and give `prompt_project_agent` a `project_name` in step 5, which starts a new project.
-   - If they picked a starter on their recent project, use that project.
-   - If they say it's already in Descript, find it with `list_projects` sorted by `last_viewed_at`, and confirm the project with them.
-   - A link, passed to `import_media`. A link and the upload panel are the two ways in that work best.
-   - `open_descript`, which opens an upload panel in the chat app, when you have no link. Descript can't reach files that only exist on your side (like `/mnt/data/...`).
-   - A direct upload with `import_media`, if you can read the file yourself.
+3. Ask them to reply with a number. If they picked a starter on their own project, use that project. Otherwise, ask for the recording they want to work on. A link or the Descript upload panel works best.
+   - A link (Google Drive, Dropbox, or a direct link), passed to `import_media`.
+   - The upload panel, which `open_descript` opens in the chat app. Descript can't reach files that only exist on your side (like `/mnt/data/...`), but if you can read the file yourself, you can upload it with `import_media` instead.
    - If no panel appears, ask for a link in the same message, or for them to import the file in Descript and tell you the project's name.
-5. Start on their answer with the skill or tool whose description fits it best, on the project you just imported or found. If none fits, give the request to Underlord with `prompt_project_agent`. For the review starter, ask Underlord with `prompt_project_agent` to look through the project and suggest three things to do with it, without changing anything, then pass its ideas to the user to pick from.
-6. When the first result is ready, say what changed and suggest one or two small follow-ups that build on it. Send the one they pick to Underlord on the same project and `conversation_id`. One small change by chat is what shows them how editing in Descript works, so keep the celebration short and let them carry on from there.
+   - If the recording is already in Descript, find it with `list_projects` sorted by `last_viewed_at`, and confirm the project with them.
+   - If they don't have a recording on hand, they can describe a video instead, like an explainer from a script or an animated story, and Underlord creates the script, music, b-roll, and visuals. Give `prompt_project_agent` a `project_name` in the next step, which starts a new project.
+4. Start on their answer with the skill or tool whose description fits it best, on the project you just imported or found. If none fits, give the request to Underlord with `prompt_project_agent`. For the review starter, ask Underlord with `prompt_project_agent` to look through the project and suggest three things to do with it, without changing anything, then pass its ideas to the user to pick from.
+5. When the first result is ready, say what changed and suggest one or two small follow-ups that build on it. Send the one they pick to Underlord on the same project and `conversation_id`. One small change by chat is what shows them how editing in Descript works, so keep the celebration short and let them carry on from there.
 
 ## If something goes wrong
 
