@@ -18,8 +18,10 @@ const mcpJson = JSON.parse(readFileSync("mcp.json", "utf8"));
 const mcpUrl = mcpJson?.mcpServers?.descript?.url;
 if (mcpUrl !== EXPECTED) errors.push(`mcp.json url is ${mcpUrl}`);
 
-const claudeMcpUrl = JSON.parse(readFileSync("plugins/descript-claude/mcp.json", "utf8"))?.mcpServers?.descript?.url;
-if (claudeMcpUrl !== CLAUDE_EXPECTED) errors.push(`plugins/descript-claude/mcp.json url is ${claudeMcpUrl}`);
+const claudeMcpUrl = JSON.parse(readFileSync("plugins/descript-claude/mcp.json", "utf8"))
+  ?.mcpServers?.descript?.url;
+if (claudeMcpUrl !== CLAUDE_EXPECTED)
+  errors.push(`plugins/descript-claude/mcp.json url is ${claudeMcpUrl}`);
 
 const registry = JSON.parse(readFileSync("server.json", "utf8"));
 if (
@@ -52,7 +54,9 @@ for (const file of tracked) {
   const text = readFileSync(file, "utf8");
   const urls = (text.match(URL_PATTERN) ?? []).map((u) => u.replace(/[.,;:]+$/, ""));
   for (const url of new Set(urls)) {
-    const allowed = file.startsWith("plugins/descript-claude/") ? [CLAUDE_EXPECTED] : [EXPECTED, CLAUDE_EXPECTED];
+    const allowed = file.startsWith("plugins/descript-claude/")
+      ? [CLAUDE_EXPECTED]
+      : [EXPECTED, CLAUDE_EXPECTED];
     if (!allowed.includes(url)) errors.push(`${file}: unexpected server URL ${url}`);
   }
 }

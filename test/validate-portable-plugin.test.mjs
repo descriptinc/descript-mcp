@@ -210,8 +210,14 @@ describe("validatePortablePlugin", () => {
       );
     });
     const errors = await validatePortablePlugin(dir);
-    assert.ok(errors.some((e) => /"icon_small" must be a file path inside skills\/demo/.test(e)), errors.join("\n"));
-    assert.ok(errors.some((e) => /"brand_color" must be a hex color/.test(e)), errors.join("\n"));
+    assert.ok(
+      errors.some((e) => /"icon_small" must be a file path inside skills\/demo/.test(e)),
+      errors.join("\n"),
+    );
+    assert.ok(
+      errors.some((e) => /"brand_color" must be a hex color/.test(e)),
+      errors.join("\n"),
+    );
   });
 
   it("rejects a hyphenated transport in a skill openai.yaml", () =>
