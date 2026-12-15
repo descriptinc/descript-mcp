@@ -13,7 +13,7 @@ A voiceover recording and a script each make a different video, so first work ou
 
 Worth understanding:
 
-- What they're starting from. A voiceover recording is the narration. With a recording, the video gets captions so it works with the sound off. With only a script, its key lines go on screen as text overlays over music, or the user can record themselves reading it and share the file. An AI voiceover is available in the Descript app, not through this connector, so say so if they ask for one.
+- What they're starting from. A voiceover recording is the narration. With a recording, the video gets captions so it works with the sound off. With only a script, its key lines go on screen as text overlays over music, or the user can record themselves reading it and share the file. An AI voiceover is available in the Descript app, not through this Claude connector.
 - What kind of video it is and who it's for, such as an explainer, a promo, or a product demo, because that sets the tone and the visuals. The script usually shows it.
 - Where it will be posted, because that sets the shape, and the length when there's no script to set it.
 - Any brand, logo, or layout pack the user wants to use. Otherwise, Underlord designs its scene layouts based on a design direction to fit the content.

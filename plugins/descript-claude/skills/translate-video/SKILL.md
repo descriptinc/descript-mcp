@@ -11,14 +11,11 @@ Translates a video into other languages as captions or subtitles. Each language 
 
 A translation request often leaves out who will watch and how, so a few things are worth understanding before you start. The request, the conversation, or the project usually tells you most of it. Pass that to Underlord and let it decide the rest. The user can change anything once they see the result. Ask the user only, in one question, for the target languages, when they named none, and the video, when none was shared and you can't find one in Descript.
 
-Worth understanding:
+It helps to know:
 
-- Which languages, and for which audience. A regional variant, such as Latin American Spanish or Canadian French, changes the wording, so pass the language exactly as the user said it.
-- What "a Spanish version" means to them. This skill translates the captions and keeps the original audio, so when the user may have wanted translated speech, say in your one-line note that dubbing is done in the Descript app.
-- Captions burned into the video or a subtitle file (SRT), because a burned-in caption can't be turned off, and a file can be uploaded next to the video. export-transcript makes the file afterward.
+- Which languages, and for which audience.
+- Captions burned into the video or a subtitle file (SRT) loaded next to the video. export-transcript makes the file afterward.
 - Whether the video already has captions, which the project shows. Those are translated in place.
-
-Find the recording. Use `search_drive` if the user names it, or else this conversation's project or the latest one from `list_projects` (`sort: "last_viewed_at"`). Say which you used. Import anything new with `import_media`, or call `open_descript` if you can't read the file.
 
 ## Workflow
 

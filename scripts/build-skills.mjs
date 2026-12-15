@@ -226,13 +226,11 @@ const SKILLS = [
             "Translates a video into other languages as captions or subtitles. Each language gets its own composition.",
         ),
         ask: "Ask the user only, in one question, for the target languages, when they named none, and the video, when none was shared and you can't find one in Descript.",
+        understandLabel: "It helps to know:",
+        importText: v(null, ""),
         understand: [
-            "Which languages, and for which audience. A regional variant, such as Latin American Spanish or Canadian French, changes the wording, so pass the language exactly as the user said it.",
-            v(
-                'Captions or a dub, because a loose request like "a Spanish version" could mean either. Words like dub, voice, or audio point to a dub. If it\'s unclear and the job can\'t wait, captions are the smaller change, and a dub can follow.',
-                'What "a Spanish version" means to them. This skill translates the captions and keeps the original audio, so when the user may have wanted translated speech, say in your one-line note that dubbing is done in the Descript app.',
-            ),
-            "Captions burned into the video or a subtitle file (SRT), because a burned-in caption can't be turned off, and a file can be uploaded next to the video. export-transcript makes the file afterward.",
+            "Which languages, and for which audience.",
+            "Captions burned into the video or a subtitle file (SRT) loaded next to the video. export-transcript makes the file afterward.",
             "Whether the video already has captions, which the project shows. Those are translated in place.",
         ],
         wants: "a separate composition for each language, named after the language, with the script and captions translated and the original left as it was.",
@@ -265,7 +263,7 @@ const SKILLS = [
         understand: [
             v(
                 "What they're starting from, because each is handled differently. A voiceover recording is the narration. A script is read word for word by an AI voice, so paste it in full.",
-                "What they're starting from. A voiceover recording is the narration. With a recording, the video gets captions so it works with the sound off. With only a script, its key lines go on screen as text overlays over music, or the user can record themselves reading it and share the file. An AI voiceover is available in the Descript app, not through this connector, so say so if they ask for one.",
+                "What they're starting from. A voiceover recording is the narration. With a recording, the video gets captions so it works with the sound off. With only a script, its key lines go on screen as text overlays over music, or the user can record themselves reading it and share the file. An AI voiceover is available in the Descript app, not through this Claude connector.",
             ),
             "What kind of video it is and who it's for, such as an explainer, a promo, or a product demo, because that sets the tone and the visuals. The script usually shows it.",
             "Where it will be posted, because that sets the shape, and the length when there's no script to set it.",
@@ -306,12 +304,10 @@ ${pick(s.what, target)}
 
 ${pick(s.lead, target)} ${readThese} ${pick(s.ask, target)}
 
-Worth understanding:
+${s.understandLabel ?? "Worth understanding:"}
 
 ${bullets(list(s.understand, target))}
-
-${s.importText ?? media}
-
+${pick(s.importText, target) === "" ? "" : `\n${pick(s.importText, target) ?? media}\n`}
 ## Workflow
 
 1. ${handoff}

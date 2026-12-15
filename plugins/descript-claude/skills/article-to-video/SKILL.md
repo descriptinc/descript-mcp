@@ -14,7 +14,7 @@ Use this skill when the user wants to turn an article into a short video. Use th
 - The article itself. Read it, along with anything the user shared about their brand or audience, because the video keeps its main points and the author's voice.
 - Where it will be posted, because that sets the shape and how much of the article fits the format.
 - Which points matter most to them.
-- Whether they want to narrate it themselves. Without narration, the key points go on screen as text overlays. With narration, the video also gets captions, because these feeds often play with the sound off. An AI voiceover is available in the Descript app, not through this connector.
+- Whether they want to narrate it themselves. Without narration, the key points go on screen as text overlays. With narration, the video also gets captions, because these feeds often play with the sound off. An AI voiceover is available in the Descript app, not through this Claude connector.
 - Any brand, logo, or layout pack the user wants to use. Otherwise, Underlord designs its scene layouts based on a design direction to fit the content.
 
 If the user has images, a logo, or b-roll to include, import them with `import_media`. With nothing to import, give `prompt_project_agent` a `project_name` in the hand-off, and it starts a new project.
