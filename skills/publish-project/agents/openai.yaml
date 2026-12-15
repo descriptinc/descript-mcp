@@ -1,4 +1,6 @@
 interface:
+  display_name: "Publish a project"
+  short_description: "Share a link or export a timeline"
   icon_small: "./assets/logo.svg"
   icon_large: "./assets/logo.svg"
   brand_color: "#651A39"

@@ -1,4 +1,6 @@
 interface:
+  display_name: "Edit podcast recording"
+  short_description: "Edit a raw podcast into an episode"
   icon_small: "./assets/logo.svg"
   icon_large: "./assets/logo.svg"
   brand_color: "#651A39"

@@ -268,6 +268,11 @@ export async function validatePortablePlugin(root) {
         err(`${where} must be a mapping.`);
       } else {
         checkUnknownKeys(dep.interface, SKILL_INTERFACE_KEYS, where);
+        for (const key of ["display_name", "short_description"]) {
+          const value = dep.interface[key];
+          if (typeof value !== "string" || value.trim() === "")
+            err(`${where} "${key}" is required when interface is present.`);
+        }
         for (const key of ["icon_small", "icon_large"]) {
           const icon = dep.interface[key];
           if (icon === undefined) continue;

@@ -1,4 +1,6 @@
 interface:
+  display_name: "Create a social ad"
+  short_description: "Make a short ad from your footage"
   icon_small: "./assets/logo.svg"
   icon_large: "./assets/logo.svg"
   brand_color: "#651A39"
