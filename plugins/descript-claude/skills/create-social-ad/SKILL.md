@@ -5,7 +5,7 @@ description: Makes a 15 to 60 second ad or promo for Reels, TikTok, Shorts, or L
 
 # Create a social ad
 
-Makes a short ad from footage, photos, or a screen recording the user already has. You write the brief and the words on screen, and Agent Underlord, Descript's AI editor, cuts the ad in one job.
+Makes a short ad from footage, photos, or a screen recording the user already has. You write the brief and the words on screen, and Underlord, Descript's AI editor, cuts the ad in one job.
 
 ## Set-up
 
