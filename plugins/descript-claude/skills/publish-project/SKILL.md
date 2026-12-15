@@ -1,14 +1,37 @@
 ---
 name: publish-project
-description: Publishes a finished Descript project to a share link and a downloadable video or audio file. Publishing the same composition again updates the existing link.
+description: Publishes a finished Descript project as a share link and a downloadable file, or exports the timeline to Premiere Pro, DaVinci Resolve, Final Cut Pro, Pro Tools, or another editor. Use when someone wants to share, download, or export a finished video, or keep editing in another app.
 ---
 
 # Publish a project
 
-Not for getting a link that already exists; read that from `get_project` instead.
+Use this to share a finished video or audio file, or to move the edit into another editor. If the user only wants a link that already exists, get it from `get_project` instead.
 
-## Instructions
+A timeline export holds the edit and no media. The other editor also needs the original recordings, the same files that were imported into Descript, and relinks them to the timeline in their app. Say this before you export, so the user can send those files along with the timeline. If they no longer have the originals, a timeline export made in the Descript app can include the media.
 
-- Find the project with `search_drive`. If it has more than one composition, ask which to publish. Clips and translations each live in their own composition, so publish each one the user wants.
-- Ask before publishing. Publishing the same composition again replaces what's at its share link.
-- Call `publish_project`, wait with `wait_for_job` using `wait_seconds: 20` (call again if the client times out), and give the user the `share_url` and `download_url` exactly as returned.
+## Set-up
+
+Find the project. Use `search_drive` when the user names it or says what's in it, otherwise the project from earlier in this conversation, or the most recent one that fits from `list_projects` with `sort: "last_viewed_at"`. Say which project you used, so the user can correct you, and ask only when two fit equally well.
+
+Then call `get_project` to see its compositions and any share links it already has. If the user didn't say which composition, use the one made or edited in this conversation, or the only one with content. Clips and translations each have their own composition, so when the user asks for all of them, handle each one. Ask only when several compositions fit and nothing points to one.
+
+## Workflow
+
+Follow the branch that matches what the user asked for.
+
+### Share or download
+
+1. Publish straight away when the composition has no share link yet, or when the user asked to update the one it has. They've already asked, so a second confirmation adds nothing.
+2. If the composition has a share link from before this conversation and the user didn't mention updating it, tell them that publishing replaces what's at that link, and confirm once. People who already have the link would see the new version, which the user may not expect.
+3. Call `publish_project`, then wait for it with `wait_for_job`.
+
+### Keep editing in another app
+
+1. Call `export_timeline` with the format for their editor: `premiere`, `davinci_resolve`, `fcp` (Final Cut Pro), `sesx` (Audition), `aaf` (Pro Tools or Logic), or `edl` (Reaper and others). If they didn't say which editor, ask, because the format depends on it.
+2. For Logic, add `strip_spaces: true` and tell the user fades and crossfades are left out, so the mix may sound different.
+3. Wait for it with `wait_for_job`.
+
+## Finish
+
+- After publishing, give the user the `share_url` and `download_url` exactly as they come back, and name the project and composition you published.
+- After a timeline export, give the user the `download_url`. Tell them the link expires soon, and remind them to send the original media files with it.

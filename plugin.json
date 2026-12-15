@@ -30,6 +30,7 @@
   ],
   "extensions": {
     "com.openai": {
+      "onboardingSkill": "./skills/getting-started/SKILL.md",
       "interface": {
         "displayName": "Descript",
         "shortDescription": "Edit video by chatting",
@@ -43,9 +44,9 @@
         "logo": "./assets/logo.svg",
         "composerIcon": "./assets/logo.svg",
         "defaultPrompt": [
-          "Turn my raw camera recording into a finished video",
-          "Cut my podcast episode into captioned clips for TikTok and Reels",
-          "Translate my video into Spanish and dub it"
+          "Transcribe and clean up my recording",
+          "Cut my video into clips for TikTok and Reels",
+          "Edit my footage into a 30-second video"
         ]
       }
     }

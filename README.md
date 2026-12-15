@@ -6,32 +6,35 @@ It works with ChatGPT, Claude, Cursor, Claude Code, Codex, Antigravity, and any 
 
 ## What you can do
 
-The plugin ships skills for the workflows people use most. Each one asks a few setup questions, gets your media into Descript, and has Underlord do the editing.
+The plugin ships skills for the workflows people use most. Each one has the same three parts: set-up (getting your media into Descript and understanding what you're after), workflow (the steps, which for most skills means Underlord does the editing), and finish (the result and what to do next).
 
 | Skill | What it does |
 | --- | --- |
-| `edit-talking-head-video` | Edits a single-speaker camera recording, like a vlog, tutorial, course lesson, or YouTube video. Removes retakes and filler words, tightens the pacing, and adds scene layouts, lower-thirds, b-roll, and music. |
-| `generate-video-with-voiceover` | Builds a narrated video from a script, a topic, or a voiceover recording, with no footage needed. Suits explainers, promos, product videos, short documentaries, and intros. Narrates with an AI voice or the recording and adds scene layouts, b-roll, brand colors and logo, and an optional AI avatar presenter. |
-| `edit-podcast-recording` | Edits a raw podcast or interview into a finished episode. Cuts retakes, filler words like "um," and the chatter before the show starts, switches to whoever is speaking, and adds lower-thirds plus any intro, outro, or music files provided. Works with audio-only shows and multicam or multitrack recordings. |
-| `create-clips` | Repurposes a long podcast, interview, webinar, or livestream into a batch of short clips for TikTok, Instagram Reels, and YouTube Shorts. Finds the most interesting moments, adds captions, and auto-reframes each one to vertical 9:16, square, or widescreen. Audio-only podcasts get audiograms instead. Use when someone wants to clip an episode, make shorts from a video, or pull highlights for Reels. |
-| `find-and-summarize` | Searches Descript recordings for what was said, whether that's a topic, a quote, or the moment someone mentioned something. Answers questions about a recording, summarizes episodes and meetings, pulls quotes with timestamps, and drafts show notes or chapters. It only reads and never changes a project. |
-| `translate-and-dub` | Translates a video into other languages, with a separate copy for each one. Delivers burned-in captions, an SRT subtitle file, or AI-dubbed audio with a voice picked for each speaker. |
-| `generate-an-animated-story` | Makes an animated video from a story idea, such as a movie-style trailer or an illustrated children's story. Designs the characters and locations, generates a clip for each scene in a realistic, cinematic, or illustrated style, and can add voiceover, music, and captions. |
-| `publish-project` | Publishes a finished Descript project to a share link and a downloadable video or audio file. Publishing the same composition again updates the existing link. |
-| `export-transcript` | Exports the transcript of a Descript video or podcast as TXT, Markdown, HTML, RTF, or an SRT subtitle file, with optional speaker names, markers, and timecodes. |
-| `export-timeline` | Sends a Descript edit to Premiere Pro, DaVinci Resolve, Final Cut Pro, Audition, or Pro Tools as an XML, EDL, AAF, or Audition session file. Media files aren't included. |
+| `edit-talking-head-video` | Turns a raw talking-head recording, like a vlog, tutorial, or course lesson, into a finished video. Removes retakes and filler words, tightens the pacing, and adds layouts, lower-thirds, and b-roll. Use when someone says "edit my vlog" or "clean up this video of me talking." |
+| `edit-podcast-recording` | Turns a raw podcast or interview into a finished episode. Removes filler words, retakes, and pre-show chatter, and adds the user's intro, outro, or music. Video shows also get speaker cuts and lower-thirds. Use when someone says "edit my podcast" or has a raw conversation to clean up. |
+| `create-clips` | Turns a long podcast, interview, webinar, or livestream into short captioned clips ready to post on TikTok, Reels, and YouTube Shorts, or audiograms for audio-only shows. Use when someone says "clip this episode," "make Shorts from this," or wants the best moments of a long video as posts. |
+| `create-social-ad` | Makes a 15 to 60 second ad or promo for Reels, TikTok, Shorts, or LinkedIn from the user's own footage, product shots, or testimonials. Writes the hook and on-screen text, then cuts the ad. Use when someone has footage and wants an ad, promo, or UGC-style video. |
+| `find-highlights` | Finds the best standalone moments in a podcast, interview, webinar, or talk and lists each with timestamps and why it works, without cutting anything. Use when someone wants highlights, key moments, the best quotes, or ideas for a teaser. |
+| `translate-subtitles-audio` | Translates a video into other languages as captions, an SRT file, or AI-dubbed audio with a voice for each speaker. Each language gets its own version. Use when someone says "dub this in Spanish," "add French subtitles," or "make a Spanish version." |
+| `script-to-explainer-video` | Makes a narrated explainer, promo, or product demo from a script, a topic, or a voiceover recording, with no footage needed. Uses an AI voice or the user's narration, with layouts, b-roll, and an optional AI avatar. Use when someone wants a video from a script or idea, or a faceless or avatar video. |
+| `article-to-video` | Turns a blog post, article, or newsletter into a short narrated video. Writes a script, voices it with AI, and adds layouts, b-roll, and captions. Use when someone wants a video from an article to post on YouTube, LinkedIn, or social media. |
+| `generate-an-animated-story` | Makes an animated video from a story idea, like a movie-style trailer or an illustrated kids' story, with no footage needed. Generates the characters, scenes, and an optional voiceover, checking the style with the user first. Use when someone wants an animated story, a cartoon, or an AI-generated trailer. |
+| `batch-edit-recordings` | Runs one edit across many recordings, like cleaning up every episode in a folder or making vertical versions of a series. Tests it on the first recording, then runs the rest and reports links. Use when someone has a folder, series, or backlog to process the same way. |
+| `publish-project` | Publishes a finished Descript project as a share link and a downloadable file, or exports the timeline to Premiere Pro, DaVinci Resolve, Final Cut Pro, Pro Tools, or another editor. Use when someone wants to share, download, or export a finished video, or keep editing in another app. |
+| `export-transcript` | Transcribes a meeting, lecture, interview, podcast, or video into plain text, Markdown, or an SRT subtitle file, with speaker names and timecodes if wanted. Works from a link, an upload, or a Descript project. Use when someone says "transcribe this" or wants a transcript or subtitles. |
+| `getting-started` | Welcomes a new Descript user, checks the connection, offers three starter tasks, and gets them to a first result on their own recording. Use right after the plugin is installed, or when someone asks how to start with Descript or what it can do. |
 
 Skills load in Cursor, Claude Code, Codex, Antigravity, and the ChatGPT app. A bare MCP connection gets the tools but not the skills.
 
-Claude Code gets a narrower set, because Descript's Claude endpoint doesn't generate images, video, music, voices, avatars, or dubs. It leaves out `generate-video-with-voiceover` and `generate-an-animated-story`. `translate-and-dub` becomes `translate-video`, which does captions and subtitles only.
+Claude Code gets a narrower set, because Descript's Claude endpoint doesn't generate images, video, music, voices, avatars, or dubs. It leaves out `generate-an-animated-story`. `script-to-explainer-video` and `article-to-video` build the video from on-screen text, stock b-roll, and the user's own narration, and point to the Descript app for an AI voiceover. `translate-subtitles-audio` becomes `translate-video`, which does captions and subtitles only, and `create-social-ad` doesn't offer an AI voiceover.
 
 ### Tools
 
 Under the skills, the MCP server gives your agent these tools:
 
 - **Find things:** `search_drive` searches projects, folders, media, layout packs, and transcripts in your Drive. `list_projects`, `get_project`, `list_folders`, and `get_drive_info` browse and inspect them.
-- **Import media:** `import_media` imports from a URL or a direct file upload. `import_drive_media` imports from a connected Google Drive. `file_upload_ui` shows an upload widget in hosts that support MCP Apps.
-- **Edit:** `prompt_project_agent` sends a natural-language request to Underlord, which can trim, add captions, remove filler words, and much more.
+- **Import media:** `import_media` imports into a project from a URL or a direct file upload. `import_drive_media` imports into the Drive's media library instead of a project. `open_descript` opens an upload panel in hosts that support MCP Apps, for files the agent can't read. `transcribe_audio_video` makes a project from one recording and returns what `export_transcript` needs.
+- **Edit:** `prompt_project_agent` sends a natural-language request to Underlord, which can trim, add captions, remove filler words, and much more. `query_project_agent` asks Underlord a question about a project without changing it. Around 30 single-task tools, such as `remove_filler_words`, `add_captions`, and `change_aspect_ratio`, each run one edit as its own job.
 - **Publish and export:** `publish_project`, `export_transcript`, and `export_timeline`.
 - **Track jobs:** imports, edits, and publishes run as background jobs. `wait_for_job`, `list_jobs`, and `cancel_job` manage them, and `report_upload_status` reports on direct uploads.
 
@@ -39,7 +42,7 @@ The full tool reference is in the [Descript MCP docs](https://www.descript.com/m
 
 ### Workflow rule
 
-The plugin also includes a `descript-workflows` rule with best practices for the tools. For example, it tells the agent to find a project before editing it, pass media URLs to `import_media` unchanged, and wait for every background job to finish. Cursor reads it from `rules/descript-workflows.mdc` and Antigravity from `AGENTS.md`. Claude Code has no rules, so the skills carry the same guidance there.
+The plugin also includes a `descript-workflows` rule with best practices for the tools. For example, it tells the agent to find a project before editing it, pass media URLs to `import_media` unchanged, and wait for every background job to finish. Cursor reads it from `rules/descript-workflows.mdc` and Antigravity from `AGENTS.md`. Claude Code has no rules, so the skills carry the import, composition, and waiting guidance there.
 
 ## Install
 
@@ -157,7 +160,7 @@ npm run fmt     # apply formatting
 
 CI runs `npm run check` on every pull request. Within it, `npm run validate` checks the Cursor manifest, the portable and OpenAI manifest, each skill's dependencies, and that the server URL matches everywhere. `npm test` runs the validator's tests.
 
-The workflow skills in `skills/` and `plugins/descript-claude/skills/` are generated from `scripts/build-skills.mjs`. Edit that file, then run `node scripts/build-skills.mjs`. CI fails if the generated files are out of date, or if a Claude skill mentions a generative feature the Claude endpoint doesn't offer.
+The workflow skills in `skills/` and `plugins/descript-claude/skills/` are generated from `scripts/build-skills.mjs`. Edit that file, then run `node scripts/build-skills.mjs`. `publish-project`, `export-transcript`, `find-highlights`, and `batch-edit-recordings` are written by hand in `skills/`, and the same command copies them to the Claude set. CI fails if the generated files are out of date, or if a Claude skill mentions a generative feature the Claude endpoint doesn't offer.
 
 Maintainers: [RELEASE.md](RELEASE.md) covers how direct installs ship and how to refresh the ChatGPT listing from this repo without breaking its package identity.
 

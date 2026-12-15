@@ -1,44 +1,34 @@
 ---
 name: create-clips
-description: Repurposes a long podcast, interview, webinar, or livestream into a batch of short clips for TikTok, Instagram Reels, and YouTube Shorts. Finds the most interesting moments, adds captions, and auto-reframes each one to vertical 9:16, square, or widescreen. Audio-only podcasts get audiograms instead. Use when someone wants to clip an episode, make shorts from a video, or pull highlights for Reels.
+description: Clips the best moments of a long podcast, interview, or livestream into captioned TikToks, Reels, and YouTube Shorts, or audiograms for audio-only podcasts. Use when someone says "clip this episode" or "make Shorts from this."
 ---
 
-# Create social clips
+# Create clips
 
-Cuts a long recording into short social clips or audiograms, one composition per clip.
+Each clip is saved as its own composition, a separate timeline inside the same project.
 
-## Before you start
+## Set-up
 
-Ask the user for anything here they haven't already told you, so Agent Underlord can finish the edit without checking back. Skip whatever doesn't apply.
+Pass what you learn to Underlord and leave the rest to its judgment:
 
-- The source recording, if it isn't in a project yet.
-- For an audio-only source, whether they want audiograms.
-- Where the clips will be posted, which sets the aspect ratio.
-- How many clips, how long, and any moments that must be in them.
-- Whether to use their brand colors and logo.
+- Where the clips will be posted, because the platform sets the shape and the length that works there.
+- How many clips they want, because that decides how selective the picks should be.
+- Any moments, topics, or speakers they care about, because Underlord otherwise picks whatever stands alone best. Picks from find-highlights go in with their timestamps and first and last lines, to be cut exactly.
+- Whether the recording has video, which the project shows. An audio-only one becomes audiograms, with stock images or the show's artwork at the key moments.
+- Any brand, logo, or layout pack the user wants to use. Otherwise, Underlord designs its scene layouts based on a design direction to fit the content.
 
-## Hand off to Underlord
+Find the recording. Use `search_drive` if the user names it, or else this conversation's project or the latest one from `list_projects` (`sort: "last_viewed_at"`). Say which you used. Import anything new with `import_media`, or call `open_descript` if you can't read the file.
 
-Start by getting the user's media into Descript, by upload or by link. Descript can't see files in your own sandbox (like `/mnt/data/...`), so if you can't upload something, ask the user for a link.
+## Workflow
 
-Then call `prompt_project_agent` on the project. In your own words, ask Underlord to use its "Create clips" skill and pass along what the user told you. Let it know they've already answered, so it can start without asking again or waiting for plan approval. Leave the editing to Underlord rather than trying it with other tools.
-
-If Underlord doesn't have that skill, share these steps with it:
-
-- Find the most interesting moments.
-- Follow the target platform's conventions.
-- Create each clip as its own composition in the chosen aspect ratio.
-- For each clip: add captions, tighten the cut and remove retakes and false starts, and apply the brand if asked.
-- For audiograms: style audio-first with a waveform and captions, no camera, and use stock images or the show's artwork for 2 to 3 key moments per clip.
-
-## Follow-ups
-
-- Call `wait_for_job` with `wait_seconds: 20`. Some clients time out long tool calls; if one does, call it again with the same job.
-- Underlord may stop with a question or a check-in. Pass it on as written, then send the user's reply with `prompt_project_agent` on the same project and the `conversation_id`. Not every account keeps history, so restate the user's answers and what's done so far.
+1. Hand off to Agent Underlord, Descript's AI editor, with `prompt_project_agent` on the project. In your own words, ask it to use its "Create clips" skill if it has one, and describe the result the user is after: short captioned clips, each its own composition, that open on a hook and make sense to someone who hasn't seen the rest. Pass what you know from the list above. Say it should use its judgment for anything you didn't cover and finish in one run, without stopping between phases.
+2. Tell the user in one line what you started and which choices you left to Underlord. They can change any of them once they see the result.
+3. Wait with `wait_for_job`. If Underlord stops to ask something, answer from what you know or tell it to use its judgment, and bring the user in only when it can't go on without them. Reply with `prompt_project_agent` on the same project and `conversation_id`, and repeat the earlier context, because the conversation may not carry over.
 
 ## Finish
 
-Share the project link and pass on any follow-ups Underlord suggests. Then offer:
+Share the project link and list the clips Underlord made, with what each one is about. Send any change the user wants to Underlord with `prompt_project_agent` on the same project and `conversation_id`. Then offer to:
 
-- Publishing: each clip is its own composition, so run publish-project once per clip with that clip's `composition_id`.
-- More clips, or versions for other platforms and aspect ratios.
+- Publish the clips. Each clip is its own composition, so run publish-project once per clip with that clip's `composition_id`.
+- Make more clips, or versions for other platforms.
+- Translate clips into other languages for reach.

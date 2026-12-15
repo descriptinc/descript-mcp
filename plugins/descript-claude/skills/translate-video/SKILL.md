@@ -1,40 +1,34 @@
 ---
 name: translate-video
-description: Translates a video's speech and captions into other languages, with a separate copy for each one, as burned-in captions or an SRT subtitle file. Subtitles only, with no new voice track.
+description: Translates a video's captions into other languages, burned in or as an SRT file, and keeps the original audio. Use when someone says "add Spanish subtitles" or "make a Spanish version."
 ---
 
 # Translate a video
 
-Translates a video into other languages as captions or subtitles, one composition per language. If the user wants dubbed audio, point them to the Descript app.
+Translates a video into other languages as captions or subtitles. Each language gets its own composition.
 
-## Before you start
+## Set-up
 
-Ask the user for anything here they haven't already told you, so Agent Underlord can finish the edit without checking back. Skip whatever doesn't apply.
+A translation request often leaves out who will watch and how, so a few things are worth understanding before you start. The request, the conversation, or the project usually tells you most of it. Pass that to Underlord and let it decide the rest. The user can change anything once they see the result. Ask the user only, in one question, for the target languages, when they named none, and the video, when none was shared and you can't find one in Descript.
 
-- The video, if it isn't in a project yet.
-- The target languages.
-- Captions burned into the video or delivered as an SRT file.
+Worth understanding:
 
-## Hand off to Underlord
+- Which languages, and for which audience. A regional variant, such as Latin American Spanish or Canadian French, changes the wording, so pass the language exactly as the user said it.
+- What "a Spanish version" means to them. This skill translates the captions and keeps the original audio, so when the user may have wanted translated speech, say in your one-line note that dubbing is done in the Descript app.
+- Captions burned into the video or a subtitle file (SRT), because a burned-in caption can't be turned off, and a file can be uploaded next to the video. export-transcript makes the file afterward.
+- Whether the video already has captions, which the project shows. Those are translated in place.
 
-Start by getting the user's media into Descript, by upload or by link. Descript can't see files in your own sandbox (like `/mnt/data/...`), so if you can't upload something, ask the user for a link.
+Find the recording. Use `search_drive` if the user names it, or else this conversation's project or the latest one from `list_projects` (`sort: "last_viewed_at"`). Say which you used. Import anything new with `import_media`, or call `open_descript` if you can't read the file.
 
-Then call `prompt_project_agent` on the project. In your own words, ask Underlord to use its "Translate and dub" skill and pass along what the user told you. Let it know they've already answered, so it can start without asking again or waiting for plan approval. Also tell it not to dub the audio, since the user wants captions or subtitles only. Leave the editing to Underlord rather than trying it with other tools.
+## Workflow
 
-If Underlord doesn't have that skill, share these steps with it:
-
-- Transcribe the video and wait until the transcript is ready before translating.
-- For each language: create its own composition, translate the speech and captions, add burned-in captions after translating if the user wants them, and give the composition a clear title naming the language.
-- If the video already has captions, translate them; don't remove them.
-
-## Follow-ups
-
-- Call `wait_for_job` with `wait_seconds: 20`. Some clients time out long tool calls; if one does, call it again with the same job.
-- Underlord may stop with a question or a check-in. Pass it on as written, then send the user's reply with `prompt_project_agent` on the same project and the `conversation_id`. Not every account keeps history, so restate the user's answers and what's done so far.
+1. Hand off to Agent Underlord, Descript's AI editor, with `prompt_project_agent` on the project. In your own words, ask for translated captions only, with the original audio kept, as a separate composition for each language, named after the language, so the original stays as it was. Pass what you know from the list above. Say it should use its judgment for anything you didn't cover and finish in one run, without stopping between phases.
+2. Tell the user in one line what you started and which choices you left to Underlord. They can change any of them once they see the result.
+3. Wait with `wait_for_job`. If Underlord stops to ask something, answer from what you know or tell it to use its judgment, and bring the user in only when it can't go on without them. Reply with `prompt_project_agent` on the same project and `conversation_id`, and repeat the earlier context, because the conversation may not carry over.
 
 ## Finish
 
-Share the project link and pass on any follow-ups Underlord suggests. Then offer:
+Share the project link and name each language's composition. Send any change the user wants to Underlord with `prompt_project_agent` on the same project and `conversation_id`. Then offer to:
 
-- Subtitle files: run export-transcript with `format: "srt"` on each language's composition.
-- Publishing: run publish-project once per language composition.
+- Make subtitle files: run export-transcript with `format: "srt"` on each language's composition.
+- Publish: run publish-project once for each language's composition.

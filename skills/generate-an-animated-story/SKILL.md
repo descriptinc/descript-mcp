@@ -1,46 +1,37 @@
 ---
 name: generate-an-animated-story
-description: Makes an animated video from a story idea, such as a movie-style trailer or an illustrated children's story. Designs the characters and locations, generates a clip for each scene in a realistic, cinematic, or illustrated style, and can add voiceover, music, and captions.
+description: Makes an animated video from a story idea, like a movie-style trailer or an illustrated kids' story, without any footage. Underlord generates the characters, scenes, and an optional voiceover, and checks the look with the user first. Use when someone wants an animated story, a cartoon, or an AI trailer.
 ---
 
 # Generate an animated story
 
-Generates a multi-scene animated story from a premise, with approval checkpoints along the way.
+Turns a story idea into an animated video with several scenes. Agent Underlord, Descript's AI editor, generates every image and clip, plus any voiceover, avatar, or music.
 
-## Before you start
+## Set-up
 
-Ask the user for anything here they haven't already told you, so Agent Underlord can finish the edit without checking back. Skip whatever doesn't apply.
+Underlord generates every scene from what you tell it, so pass on everything the request says about the story. Ask the user only for the story itself, if they didn't give one. Underlord checks the style, the characters, and the first frames with the user before it makes any clips, so anything left open gets decided then.
 
-- The story, its vibe, and the length.
-- Voiceover or no narration.
-- The visual style: realistic, cinematic, an illustration style, or their own description.
+- The story: who's in it, what happens, and how it ends. Pass a script or outline in full.
+- The mood and the audience. A trailer and a bedtime story need different pictures and a different voice.
+- Whether they want a narrator. Underlord checks in before it makes the voiceover, so the user can still say no.
+- Whether they want music or sound effects. Underlord can generate both to fit the story, or use stock tracks.
+- A style they have in mind, or files to build from, like storyboard images, photos, or a logo. Without one, Underlord suggests a style and shows a sample.
+- How long it should be and where it will be shown.
 
-## Hand off to Underlord
+If the user has files to build from, bring them in. Use `search_drive` if the user names it, or else this conversation's project or the latest one from `list_projects` (`sort: "last_viewed_at"`). Say which you used. Import anything new with `import_media`, or call `open_descript` if you can't read the file. With nothing to import, give `prompt_project_agent` a `project_name` in the hand-off, and it starts a new project.
 
-Start by getting the user's media into Descript, by upload or by link. Descript can't see files in your own sandbox (like `/mnt/data/...`), so if you can't upload something, ask the user for a link.
+## Workflow
 
-Then call `prompt_project_agent` on the project. In your own words, ask Underlord to use its "Generate an animated story" skill and pass along what the user told you. Let it know they've already answered, so it can start without asking again or waiting for plan approval. Leave the editing to Underlord rather than trying it with other tools.
-
-If Underlord doesn't have that skill, share these steps with it:
-
-- Build from anything the user already added to the project (a script or storyboard, photos, a logo, audio) rather than starting from scratch.
-- Generate one image of the setting in the chosen style and show it, refining the style until the user is happy before building anything else.
-- Suggest a cast of characters and the locations the story needs, and ask whether the user has their own in mind.
-- Plan the story as scenes: with voiceover, write the narration and break it into scenes; without, plan a visual beat sheet. Plan enough scenes to fill the requested length, given how long each generated clip can be, and say how many clips that is.
-- Generate a character card for every character (no text, only the character), show them all, and wait for approval.
-- Build the first frame of each scene from the character cards and location images, show them, and wait for approval.
-- Once the frames are approved, generate the video for each scene in the requested aspect ratio, or the project's.
-- With voiceover, generate it in a fitting voice and lay it over the scenes.
-- Time each scene to its generated clip. If narration runs longer than a clip, split the scene or generate another clip. Never loop or repeat a clip, and never leave a scene without video.
-- Ask whether to add music or captions.
-
-## Follow-ups
-
-- Call `wait_for_job` with `wait_seconds: 20`. Some clients time out long tool calls; if one does, call it again with the same job.
-- Underlord may stop with a question or a check-in. Pass it on as written, then send the user's reply with `prompt_project_agent` on the same project and the `conversation_id`. Not every account keeps history, so restate the user's answers and what's done so far.
+1. Hand off to Agent Underlord with `prompt_project_agent` on the project, or with a `project_name` if there isn't one yet. Ask it to use its "Generate an animated story" skill if it has one, and write the rest of the prompt as a brief built from the list above: the story, the mood and audience, the narrator, the music and sound effects, the style, and the length and platform, each in the user's words where you have them. Say which ones the user left open, so Underlord proposes those instead of guessing silently. Ask it to check in on the style, the characters, and the first frame of each scene before it generates the clips, because changes cost less before the clips exist.
+2. Tell the user in one line what you started and what you left to Underlord, and that Underlord will check in a few times before the video is done.
+3. Wait with `wait_for_job`. Each check-in ends a job.
+4. At each check-in, pass on what Underlord shows and asks, with the project link so the user can see the images in Descript. Send their reply with `prompt_project_agent` on the same project and `conversation_id`, and restate what they've approved so far, because the conversation may not carry over.
+5. Repeat steps 3 and 4 until the clips, and any voiceover, avatar, or music, are done.
 
 ## Finish
 
-Share the project link and pass on any follow-ups Underlord suggests. Then offer:
+Share the project link and any next steps Underlord suggests. Then offer to:
 
+- Add captions, or change the music.
+- Add a scene, restyle the animation, or regenerate a character.
 - Share it with publish-project.

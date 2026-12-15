@@ -1,43 +1,35 @@
 ---
 name: edit-podcast-recording
-description: Edits a raw podcast or interview into a finished episode. Cuts retakes, filler words like "um," and the chatter before the show starts, switches to whoever is speaking, and adds lower-thirds plus any intro, outro, or music files provided. Works with audio-only shows and multicam or multitrack recordings.
+description: Turns a raw podcast or interview into a finished episode. Removes filler words, retakes, and pre-show chatter, and adds the user's intro, outro, or music. Video shows also get speaker cuts and lower-thirds. Use when someone says "edit my podcast" or has a raw conversation to clean up.
 ---
 
-# Rough cut of a podcast
+# Edit podcast recording
 
-Edits a podcast or interview recording, audio or video, into a finished episode.
+Edits a podcast or interview, audio or video, into a finished episode.
 
-## Before you start
+## Set-up
 
-Ask the user for anything here they haven't already told you, so Agent Underlord can finish the edit without checking back. Skip whatever doesn't apply.
+Use this skill to turn a raw podcast recording into an edited episode. Check what's already in the chat or Descript: audio or video, one track or separate tracks, and anything the user wants cut or kept. Give Underlord that context and let it make the routine editing decisions.
 
-- The recordings, if they aren't in a project yet. With separate camera or mic files, whether to stitch them into one synced sequence.
-- Any intro, outro, or music files to add.
-- A design direction, if they have one: a layout pack or brand, a look or mood, or a video whose style they like.
+It's worth understanding:
 
-## Hand off to Underlord
+- Whether it's a video show or audio only. Shot switching, scene layouts, and lower-thirds need a picture, so an audio-only show gets the clean-up and the audio polish.
+- How it was recorded. Separate camera or mic files for each person go into one project in a single `import_media` call, and Underlord lines them up into one sequence so they stay in sync.
+- Who is speaking, because lower-thirds and speaker labels use the names.
+- Whether there's an intro, an outro, or music to add.
 
-Start by getting the user's media into Descript, by upload or by link. Descript can't see files in your own sandbox (like `/mnt/data/...`), so if you can't upload something, ask the user for a link.
+Find the recording. Use `search_drive` if the user names it, or else this conversation's project or the latest one from `list_projects` (`sort: "last_viewed_at"`). Say which you used. Import anything new with `import_media`, or call `open_descript` if you can't read the file.
 
-Then call `prompt_project_agent` on the project. In your own words, ask Underlord to use its "Edit podcast recording" skill and pass along what the user told you. Let it know they've already answered, so it can start without asking again or waiting for plan approval. Leave the editing to Underlord rather than trying it with other tools.
+## Workflow
 
-If Underlord doesn't have that skill, share these steps with it:
-
-- Transcribe the recordings and identify speakers.
-- Clean up the script by removing retakes and filler words, and trim any pre-show setup.
-- Split it into scenes where the topic or speaker changes. Before laying out any scenes, set a design direction: the user's layout pack or brand if they have one, the look they described, or, if they gave nothing, a polished look that suits the content and audience (colors, type, and how text and media sit on screen). Apply it to every scene and keep the speaker as the focus.
-- Add lower-thirds to introduce speakers.
-- Polish the footage.
-- Add the intro, outro, or music if the user provided them.
-
-## Follow-ups
-
-- Call `wait_for_job` with `wait_seconds: 20`. Some clients time out long tool calls; if one does, call it again with the same job.
-- Underlord may stop with a question or a check-in. Pass it on as written, then send the user's reply with `prompt_project_agent` on the same project and the `conversation_id`. Not every account keeps history, so restate the user's answers and what's done so far.
+1. Hand off to Agent Underlord, Descript's AI editor, with `prompt_project_agent` on the project. One request is quicker than a chain of single-step tools, because each of those is a separate job to start and wait for. In your own words, ask it to use its "Edit podcast recording" skill if it has one, and describe the result the user is after: a finished episode with retakes, filler words, and pre-show chatter removed and the audio cleaned up, plus, for a video show, the shot on whoever is talking, scene layouts, and a lower-third for each speaker. Pass what you know from the list above. Say it should use its judgment for anything you didn't cover and finish in one run, without stopping between phases.
+2. Tell the user in one line what you started and which choices you left to Underlord. They can change any of them once they see the result.
+3. Wait with `wait_for_job`. If Underlord stops to ask something, answer from what you know or tell it to use its judgment, and bring the user in only when it can't go on without them. Reply with `prompt_project_agent` on the same project and `conversation_id`, and repeat the earlier context, because the conversation may not carry over.
 
 ## Finish
 
-Share the project link and pass on any follow-ups Underlord suggests. Then offer:
+Share the project link and say what was cut, what was added, and how the episode's length changed if Underlord reports it. Send any change the user wants to Underlord with `prompt_project_agent` on the same project and `conversation_id`. Then offer to:
 
-- Repurpose it into short clips or audiograms with create-clips.
-- Share it with publish-project, export a transcript with export-transcript, or finish it elsewhere with export-timeline.
+- Cut it into short clips or audiograms with create-clips.
+- Get the transcript with export-transcript.
+- Share it with publish-project, which can also export a timeline for another editor.
