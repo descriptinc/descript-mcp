@@ -22,7 +22,7 @@
 
 Descript MCP is the official [Model Context Protocol](https://modelcontextprotocol.io) server for [Descript](https://www.descript.com), the video and podcast editor used by more than 6 million creators and teams. Connect it to Claude, ChatGPT, Cursor, Codex, or any other MCP client, and you direct the edit from your AI assistant.
 
-Descript is a video and podcast editor you direct from your AI assistant. Start from a file, a link, or your Descript drive, and describe what you want: clean up a podcast episode, cut an interview down to its best moments, or turn a webinar into short social clips for TikTok, Instagram, or YouTube. Underlord, Descript’s AI editor, makes each edit in a Descript project you can open and finish by hand.
+Descript is a video and podcast editor you direct from Claude, ChatGPT, or any AI assistant. Start from a file, a link, or your Descript drive, and describe what you want: clean up a podcast episode, cut an interview down to its best moments, or turn a webinar into short social clips for TikTok, Instagram, or YouTube. Underlord, Descript’s AI editor, makes each edit in a Descript project you can open and finish by hand.
 
 - **Server URL:** `https://api.descript.com/v2/mcp` (Claude clients use `https://api.descript.com/v2/mcp/claude`)
 - **Sign-in:** OAuth with your Descript account. No API token.
