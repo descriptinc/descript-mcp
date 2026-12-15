@@ -41,7 +41,7 @@
       "interface": {
         "displayName": "Descript",
         "shortDescription": "Edit video by chatting",
-        "longDescription": "Descript lets you edit video and audio by editing text. Import media from URLs or file uploads, create projects, and use Underlord — Descript's AI co-editor — to trim, rearrange, remove filler words, add captions, and more. Publish a shareable link, or export a transcript or a timeline for another editor, all from your assistant.",
+        "longDescription": "Descript lets you edit video and audio by editing text. Import media from URLs or file uploads, create projects, and use Underlord — Descript's AI co-editor — to trim, rearrange, remove filler words, add captions, and more. Publish a shareable link, or export a transcript or a Premiere Pro / DaVinci Resolve timeline, all from your assistant.",
         "developerName": "Descript",
         "category": "Creativity",
         "websiteURL": "https://www.descript.com/mcp",
