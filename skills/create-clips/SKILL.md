@@ -19,7 +19,7 @@ Find the recording. Use `search_drive` if the user names it, or else this conver
 
 ## Workflow
 
-1. Hand off to Agent Underlord, Descript's AI editor, with `prompt_project_agent` on the project. In your own words, ask it to use its "Create clips" skill if it has one, and describe the result the user is after: short captioned clips, each its own composition, that open on a hook and make sense to someone who hasn't seen the rest. Pass what you know from the list above. Say it should use its judgment for anything you didn't cover and finish in one run, without stopping between phases.
+1. Hand off to Underlord, Descript's AI editor, with `prompt_project_agent` on the project. In your own words, ask it to use its "Create clips" skill if it has one, and describe the result the user is after: short captioned clips, each its own composition, that open on a hook and make sense to someone who hasn't seen the rest. Pass what you know from the list above. Say it should use its judgment for anything you didn't cover and finish in one run, without stopping between phases.
 2. Wait with `wait_for_job`. If Underlord stops to ask something, answer from what you know or tell it to use its judgment, and bring the user in only when it can't go on without them. Reply with `prompt_project_agent` on the same project and `conversation_id`, and repeat the earlier context, because the conversation may not carry over.
 
 ## Finish

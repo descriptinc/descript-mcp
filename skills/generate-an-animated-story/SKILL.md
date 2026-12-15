@@ -5,7 +5,7 @@ description: Makes an animated video from a story idea, like a movie-style trail
 
 # Generate an animated story
 
-Turns a story idea into an animated video with several scenes. Agent Underlord, Descript's AI editor, generates every image and clip, plus any voiceover, avatar, or music.
+Turns a story idea into an animated video with several scenes. Underlord, Descript's AI editor, generates every image and clip, plus any voiceover, avatar, or music.
 
 ## Set-up
 
@@ -22,7 +22,7 @@ If the user has files to build from, bring them in. Use `search_drive` or `list_
 
 ## Workflow
 
-1. Hand off to Agent Underlord with `prompt_project_agent` on the project, or with a `project_name` if there isn't one yet. Ask it to use its "Generate an animated story" skill if it has one, and write the rest of the prompt as a brief built from the list above: the story, the mood and audience, the narrator, the music and sound effects, the style, and the length and platform, each in the user's words where you have them. Say which ones the user left open, so Underlord proposes those instead of guessing silently. Ask it to check in on the style, the characters, and the first frame of each scene before it generates the clips, because changes cost less before the clips exist.
+1. Hand off to Underlord with `prompt_project_agent` on the project, or with a `project_name` if there isn't one yet. Ask it to use its "Generate an animated story" skill if it has one, and write the rest of the prompt as a brief built from the list above: the story, the mood and audience, the narrator, the music and sound effects, the style, and the length and platform, each in the user's words where you have them. Say which ones the user left open, so Underlord proposes those instead of guessing silently. Ask it to check in on the style, the characters, and the first frame of each scene before it generates the clips, because changes cost less before the clips exist.
 2. Tell the user in one line what you started and what you left to Underlord, and that Underlord will check in a few times before the video is done.
 3. Wait with `wait_for_job`. Each check-in ends a job.
 4. At each check-in, pass on what Underlord shows and asks, with the project link so the user can see the images in Descript. Send their reply with `prompt_project_agent` on the same project and `conversation_id`, and restate what they've approved so far, because the conversation may not carry over.
