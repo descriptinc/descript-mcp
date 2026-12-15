@@ -28,8 +28,7 @@ Follow the branch that matches what the user asked for.
 ### Keep editing in another app
 
 1. Call `export_timeline` with the format for their editor: `premiere`, `davinci_resolve`, `fcp` (Final Cut Pro), `sesx` (Audition), `aaf` (Pro Tools or Logic), or `edl` (Reaper and others). If they didn't say which editor, ask, because the format depends on it.
-2. For Logic, add `strip_spaces: true` and tell the user fades and crossfades are left out, so the mix may sound different.
-3. Wait for it with `wait_for_job`.
+2. Wait for it with `wait_for_job`.
 
 ## Finish
 

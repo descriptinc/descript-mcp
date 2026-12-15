@@ -137,7 +137,6 @@ Then call \`list_projects\` with \`created_by: "me"\`, sorted by \`last_viewed_a
 ## If something goes wrong
 
 - The upload fails: ask the user to upload the file in the Descript app, or to share a link to it instead.
-- A job is still running: call \`wait_for_job\` again rather than starting over.
 - The result isn't what they wanted: send the change to Underlord with \`prompt_project_agent\` on the same project and \`conversation_id\`.
 `;
 
