@@ -6,8 +6,8 @@
 // generation (Anthropic Software Directory Policy), so Claude variants drop
 // those steps and the skills built on them (script-to-explainer-video,
 // article-to-video, generate-an-animated-story).
-// publish-project, export-transcript, find-highlights, and batch-edit-recordings are
-// hand-written in skills/ and copied into plugins/descript-claude/skills/ unchanged.
+// COPIED skills are hand-written in skills/ and copied into plugins/descript-claude/skills/
+// unchanged. PER_SET skills are hand-written separately in both sets. CLAUDE.md lists them.
 // Every skill body has the same three sections: Set-up, Workflow, Finish.
 //
 //   node scripts/build-skills.mjs          write both sets

@@ -251,6 +251,8 @@ npm run check   # lint, format check, tests, and plugin validation
 npm run fmt     # apply formatting
 ```
 
+There are two skill sets, `skills/` and `plugins/descript-claude/skills/`, and most of them are generated or copied by `scripts/build-skills.mjs`. [CLAUDE.md](CLAUDE.md#editing-skills) says where each skill is edited.
+
 CI runs the same checks on every pull request. [RELEASE.md](RELEASE.md) covers how the ChatGPT listing is refreshed from this repo, how direct installs ship, and how the MCP Registry listing is published.
 
 This repository is source-available under the included license. We aren't accepting outside code contributions or pull requests right now.
