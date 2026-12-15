@@ -282,7 +282,7 @@ function render(s, target) {
     const handoff =
         target === "claude" && s.claudeHandoff
             ? s.claudeHandoff
-            : `Hand off to Agent Underlord, Descript's AI editor, with \`prompt_project_agent\` ${s.importText ? "on the project, or with a \`project_name\` if there isn't one yet" : "on the project"}.${s.oneJob ? ` ${oneJob}` : ""} In your own words, ask it to use its "${s.appName}" skill if it has one, and describe the result the user is after: ${pick(s.wants, target)} Pass what you know from the list above.${s.pass ? ` ${s.pass}` : ""} ${judgment}`;
+            : `Hand off to Agent Underlord, Descript's AI editor, with \`prompt_project_agent\` ${s.importText ? "on the project, or with a `project_name` if there isn't one yet" : "on the project"}.${s.oneJob ? ` ${oneJob}` : ""} In your own words, ask it to use its "${s.appName}" skill if it has one, and describe the result the user is after: ${pick(s.wants, target)} Pass what you know from the list above.${s.pass ? ` ${s.pass}` : ""} ${judgment}`;
     return `---
 name: ${name}
 description: ${pick(s.description, target)}
