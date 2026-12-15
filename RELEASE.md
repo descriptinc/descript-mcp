@@ -31,24 +31,6 @@ When updating the live OpenAI app from this repo:
   and merged. Diff the ZIP against the repo, carry the metadata/skill changes
   forward, and keep the package identity and MCP config from the ZIP.
 
-### What each listing field sets
-
-The listing page in ChatGPT and Codex is built from `extensions.com.openai.interface`
-in `plugin.json`. `npm run validate` checks the limits below.
-
-| Part of the listing | Field | Limit | Current value |
-| --- | --- | --- | --- |
-| Icon next to the name | `logo` (and `composerIcon` in the chat composer) | A file in `assets/` | `assets/logo.svg` |
-| Name | `displayName` | 30 characters | Descript |
-| "By ..." line | `developerName` | 80 characters | Descript |
-| Line after "By Descript" | `shortDescription` | 30 characters | Edit videos, clips, podcasts |
-| Starter prompts on the banner, each opening a chat with Descript | `defaultPrompt` | Up to 3, each up to 128 characters, no duplicates | Transcribe and clean up my recording; Cut my video into short social clips; Edit my footage into a 30-second video |
-| Paragraph under the banner | `longDescription` | 4,000 characters | Starts "Descript is a video and podcast editor you direct from ChatGPT." |
-| Store category | `category` | 80 characters | Creativity |
-| Website, support, privacy, and terms links | `websiteURL`, `supportURL`, `privacyPolicyURL`, `termsOfServiceURL` | Full URLs | descript.com pages |
-
-The live listing changes only when the OpenAI app is refreshed as described above, so it can show older values than this repo until then.
-
 ## Remaining release prerequisites
 
 These are tracked outside this repo and must land before the OpenAI refresh
