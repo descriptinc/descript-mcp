@@ -329,7 +329,7 @@ const SHORT_DESCRIPTIONS = {
   "create-social-ad": "Make a short ad from your footage",
   "find-highlights": "List the best moments with timestamps",
   "translate-subtitles-audio": "Translate captions or dub a video",
-  "script-to-explainer-video": "Make an explainer video from a script",
+  "script-to-explainer-video": "Explainers and demo videos with voiceover",
   "article-to-video": "Make a short video from an article or blog",
   "generate-an-animated-story": "Generate an animated video from a story idea",
   "batch-edit-recordings": "Apply one edit to many recordings",
