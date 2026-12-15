@@ -158,7 +158,7 @@ Skills tell your AI assistant how to do common jobs with Descript, and when to h
 
 | Skill | What it does |
 | --- | --- |
-| `getting-started` | Welcomes a new Descript user, checks the connection, offers three starter tasks, and gets them to a first result on their own recording. Use right after the plugin is installed, or when someone asks how to start with Descript or what it can do. |
+| `getting-started` | Welcomes a new Descript user, checks the connection, offers three starting prompts, and gets them to a first result on their own recording. Use right after the plugin is installed, or when someone asks how to start with Descript or what it can do. |
 | `edit-talking-head-video` | Turns a raw talking-head recording, like a vlog, tutorial, or course lesson, into a finished video. Removes retakes and filler words, tightens the pacing, and adds layouts, lower-thirds, and b-roll from the user or stock footage. Use when someone says "edit my vlog" or "clean up this video of me talking." |
 | `edit-podcast-recording` | Turns a raw podcast or interview into a finished episode. Removes filler words, retakes, and pre-show chatter, and adds the user's intro, outro, or music. Video shows also get speaker cuts and lower-thirds. Use when someone says "edit my podcast" or has a raw conversation to clean up. |
 | `create-clips` | Clips the best moments of a long podcast, interview, or livestream into captioned TikToks, Reels, and YouTube Shorts, or audiograms for audio-only podcasts. Use when someone says "clip this episode" or "make Shorts from this." |

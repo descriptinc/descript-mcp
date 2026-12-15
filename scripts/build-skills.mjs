@@ -101,7 +101,7 @@ Say what the hook and the call to action ended up as. ${changeLine} Then offer:
 
 const gettingStarted = (target) => `---
 name: getting-started
-description: Welcomes a new Descript user, checks the connection, offers three starter tasks, and gets them to a first result on their own recording. Use right after the plugin is installed, or when someone asks how to start with Descript or what it can do.
+description: Welcomes a new Descript user, checks the connection, offers three starting prompts, and gets them to a first result on their own recording. Use right after the plugin is installed, or when someone asks how to start with Descript or what it can do.
 ---
 
 # Get started with Descript
@@ -119,7 +119,7 @@ Then call \`list_projects\` with \`created_by: "me"\`, sorted by \`last_viewed_a
 ## Workflow
 
 1. Write one short message in the user's language. Start with one sentence on what Descript can do: ${target === "general" ? "edit and clean up recordings, cut clips for social, add captions, b-roll, and music, translate videos, and generate voiceovers, avatars, music, and visuals from a script or an idea" : "edit and clean up recordings, cut clips for social, add captions, b-roll, and music, and translate subtitles"}. Then, in two sentences, say how it works: they describe what they want, and Agent Underlord, the AI editor built into Descript, edits an imported copy of their recording. The result is a Descript project they can open any time and fine-tune in the full Descript editor. If the user already has projects, skip the two sentences on how it works.
-2. Offer three starters as a numbered list, translated if needed. If the user already has a project with audio or video, base the first starter on it and name the project. The project name, its compositions, and their lengths are usually enough. If they don't tell you what the project is, you can ask Underlord with \`prompt_project_agent\` to describe it without changing anything. That runs Underlord and takes longer than the other calls, so use it only when you need to. Make the second "Have Underlord review it and suggest what to do with it," and for the third pick one from the list below that fits the media and doesn't repeat the first. Otherwise, these three are common ways of getting started:
+2. Offer three starting prompts as a numbered list, translated if needed. If the user already has a project with audio or video, base the first starting prompt on it and name the project. The project name, its compositions, and their lengths are usually enough. If they don't tell you what the project is, you can ask Underlord with \`prompt_project_agent\` to describe it without changing anything. That runs Underlord and takes longer than the other calls, so use it only when you need to. Make the second "Have Underlord review it and suggest what to do with it," and for the third pick one from the list below that fits the media and doesn't repeat the first. Otherwise, these three are common ways of getting started:
    1. Transcribe and clean up my recording: remove the filler words, long pauses, and retakes
    2. Cut my video into captioned clips for TikTok, Reels, or Shorts
    3. Edit my footage into a 30-second video with captions and music
@@ -129,7 +129,7 @@ Then call \`list_projects\` with \`created_by: "me"\`, sorted by \`last_viewed_a
    - If no panel appears, ask for a link in the same message, or for them to import the file in Descript and tell you the project's name.
    - If the recording is already in Descript, find it with \`list_projects\` sorted by \`last_viewed_at\`, and confirm the project with them.
    - If they don't have a recording on hand, ${target === "general" ? "they can describe a video instead, like an explainer from a script or an animated story, and Underlord creates the script, music, b-roll, and visuals" : "they can share a script or an article instead, and Underlord turns it into a video with the key points on screen as text, plus music and stock footage"}. Give \`prompt_project_agent\` a \`project_name\` in the next step, which starts a new project.
-4. Start on their answer with the skill or tool whose description fits it best, on the project you just imported or found. If none fits, give the request to Underlord with \`prompt_project_agent\`. For the review starter, ask Underlord with \`prompt_project_agent\` to look through the project and suggest three things to do with it, without changing anything, then pass its ideas to the user to pick from.
+4. Start on their answer with the skill or tool whose description fits it best, on the project you just imported or found. If none fits, give the request to Underlord with \`prompt_project_agent\`. For the review starting prompt, ask Underlord with \`prompt_project_agent\` to look through the project and suggest three things to do with it, without changing anything, then pass its ideas to the user to pick from.
 5. When the first result is ready, say what changed and suggest one or two small follow-ups that build on it. Send the one they pick to Underlord on the same project and \`conversation_id\`. One small change by chat is what shows them how editing in Descript works, so keep the celebration short and let them carry on from there.
 
 ## If something goes wrong
