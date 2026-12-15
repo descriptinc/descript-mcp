@@ -328,7 +328,7 @@ const SHORT_DESCRIPTIONS = {
   "create-clips": "Cut captioned clips for social",
   "create-social-ad": "Make a short ad from your footage",
   "find-highlights": "List the best moments with timestamps",
-  "translate-subtitles-audio": "Translate captions or dub a video",
+  "translate-subtitles-audio": "Localize with subtitles or dubbing in 60+ languages",
   "script-to-explainer-video": "Explainers and demo videos with voiceover",
   "article-to-video": "Make a short video from an article or blog",
   "generate-an-animated-story": "Generate an animated video from a story idea",

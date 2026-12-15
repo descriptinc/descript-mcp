@@ -1,6 +1,6 @@
 interface:
   display_name: "Translate and dub a video"
-  short_description: "Translate captions or dub a video"
+  short_description: "Localize with subtitles or dubbing in 60+ languages"
   icon_small: "./assets/logo.svg"
   icon_large: "./assets/logo.svg"
   brand_color: "#651A39"
