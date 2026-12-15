@@ -2,7 +2,7 @@
   "name": "descript",
   "displayName": "Descript",
   "version": "1.2.0",
-  "description": "Descript is a video and podcast editor you direct from your AI assistant. Describe what you want: clean up a podcast episode, cut an interview down to its best moments, or turn a webinar into short social clips for TikTok, Reels, and YouTube Shorts. Descript can transcribe recordings, remove filler words and retakes, improve audio, add captions, and apply brand styles. Then publish the video, export captions or a Premiere/Resolve timeline, or open the project in the Descript editor to finish by hand.",
+  "description": "Descript is a video and podcast editor you direct from your AI assistant. Describe what you want: clean up a podcast episode, cut an interview down to its best moments, or turn a webinar into short social clips. Descript can transcribe recordings, remove filler words and retakes, improve audio, add captions, and apply brand styles. Then publish the video, export captions or a timeline for another editor, or open the project in the Descript editor to finish by hand.",
   "author": {
     "name": "Descript",
     "email": "support@descript.com"
@@ -16,10 +16,7 @@
     "video editing",
     "podcast",
     "clips",
-    "shorts",
-    "reels",
-    "tiktok",
-    "youtube",
+    "social video",
     "captions",
     "subtitles",
     "transcribe",
