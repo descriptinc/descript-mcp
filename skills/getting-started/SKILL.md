@@ -11,18 +11,18 @@ If the user has already asked for something specific, like "cut this into clips,
 
 ## Set-up
 
-Call `get_drive_info` before you write anything. If it fails because the user isn't signed in, tell them to turn on the Descript connector in their chat app's settings and sign in, then try again. Say Descript is connected only after the call works.
+Call `get_drive_info` before you write anything. If it fails because the user isn't signed in, tell them to turn on the Descript connector in their chat app's settings and sign in, then try again. Once it works, and only then, say in one line that Descript is connected and name the drive.
 
 Then call `list_projects` with `created_by: "me"`, sorted by `last_viewed_at`, with a `limit` of 5. If it returns projects, the user already knows Descript, which changes the first three steps below. Call `get_project` on the most recent one to see what's in it: each media file's type and length, its compositions, and whether it's been published. If it has no media yet, treat the user as new.
 
 ## Workflow
 
 1. Write one short message in the user's language. Start with one sentence on what Descript can do: edit and clean up recordings, cut clips for social, add captions, b-roll, and music, translate videos, and generate voiceovers, avatars, music, and visuals from a script or an idea. Then, in two sentences, say how it works: they describe what they want, and Agent Underlord, the AI editor built into Descript, edits an imported copy of their recording. The result is a Descript project they can open any time and fine-tune in the full Descript editor. If the user already has projects, skip the two sentences on how it works.
-2. Offer three starters as a numbered list, translated if needed. If the user already has a project with media, base the first starter on what's in it and name the project, make the second "Have Underlord review it and suggest what to do with it," and pick the third from the list below. Otherwise offer these three:
+2. Offer three starters as a numbered list, translated if needed. If the user already has a project with media, base the first starter on what's in it and name the project. `get_project` doesn't show whether it already has captions or music, so pick something that works either way. Make the second "Have Underlord review it and suggest what to do with it," and for the third pick one from the list below that fits the media and doesn't repeat the first. Otherwise offer these three:
    1. Transcribe and clean up my recording: remove the filler words, long pauses, and retakes
    2. Cut my video into captioned clips for TikTok, Reels, or Shorts
    3. Edit my footage into a 30-second video with captions and music
-3. Ask them to reply with a number. A starter on their own project needs nothing more. For the others, ask them to share a link to the recording (Google Drive, Dropbox, or a direct link) or the file, or describe what they want instead. Add that they can also start with no recording: describe a video, like an explainer from a script or an animated story, and Underlord generates the voiceover, avatar, music, and visuals.
+3. Ask them to reply with a number. A starter on their own project needs nothing more. For the others, ask them to share a link to the recording (Google Drive, Dropbox, or a direct link) or the file, or describe what they want instead. For a user without projects, add that they can also start with no recording: describe a video, like an explainer from a script or an animated story, and Underlord generates the voiceover, avatar, music, and visuals.
 4. Get the recording into Descript, using the first of these that works. If they want a video made from scratch, skip this step and give `prompt_project_agent` a `project_name` in step 5, which starts a new project.
    - If they picked a starter on their recent project, use that project.
    - If they say it's already in Descript, find it with `list_projects` sorted by `last_viewed_at`, and confirm the project with them.

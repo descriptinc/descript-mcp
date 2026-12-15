@@ -41,7 +41,7 @@
       "interface": {
         "displayName": "Descript",
         "shortDescription": "Edit video by chatting",
-        "longDescription": "Descript lets you edit video and audio by editing text. Import media from URLs or file uploads, create projects, and use Underlord — Descript's AI co-editor — to trim, rearrange, remove filler words, add captions, and more. Publish a shareable link, or export a transcript or a Premiere Pro / DaVinci Resolve timeline, all from your assistant.",
+        "longDescription": "Descript is a video and podcast editor you direct from ChatGPT. Describe what you want: clean up a podcast episode, cut an interview down to its best moments, or turn a webinar into short social clips for TikTok, Reels, and YouTube Shorts. Descript can transcribe recordings, remove filler words and retakes, improve audio, add captions, and apply brand styles. Then publish the video, export captions or a Premiere/Resolve timeline, or open the project in the Descript editor to finish by hand.",
         "developerName": "Descript",
         "category": "Creativity",
         "websiteURL": "https://www.descript.com/mcp",
