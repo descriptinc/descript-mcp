@@ -1,6 +1,6 @@
 {
   "name": "descript",
-  "description": "Descript is a video and podcast editor you direct from Claude. Describe what you want: clean up a podcast episode, cut an interview down to its best moments, or turn a webinar into short social clips. Descript can transcribe recordings, remove filler words and retakes, improve audio, add captions, and apply brand styles. Then publish the video, export captions or a timeline for another editor, or open the project in the Descript editor to finish by hand.",
+  "description": "Import media, edit with Underlord, publish share links, and export transcripts or Premiere/Resolve timelines — from your agent.",
   "owner": {
     "name": "Descript"
   },
@@ -8,7 +8,7 @@
     {
       "name": "descript",
       "source": "./plugins/descript-claude",
-      "description": "Descript is a video and podcast editor you direct from Claude. Describe what you want: clean up a podcast episode, cut an interview down to its best moments, or turn a webinar into short social clips. Descript can transcribe recordings, remove filler words and retakes, improve audio, add captions, and apply brand styles. Then publish the video, export captions or a timeline for another editor, or open the project in the Descript editor to finish by hand."
+      "description": "Import media, edit with Underlord, publish share links, and export transcripts or Premiere/Resolve timelines — from your agent."
     }
   ]
 }
