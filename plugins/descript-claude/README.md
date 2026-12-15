@@ -1,8 +1,26 @@
 # Descript for Claude
 
-Descript is a video and podcast editor you direct from Claude. Describe what you want, and Underlord, Descript's AI editor, does the editing in your Descript project: clean up a podcast episode, cut an interview down to its best moments, turn a webinar into short social clips, or add captions and translate them.
+Descript is a video and podcast editor you direct from Claude. Start from a file, a link, or your Descript drive, and describe what you want: clean up a podcast episode, cut an interview down to its best moments, or turn a webinar into short social clips for TikTok, Instagram, or YouTube. Underlord, Descript’s AI editor, makes each edit in a Descript project you can open and finish by hand.
 
 This plugin connects Claude to Descript and adds skills that walk Claude through common jobs. It works in Claude chat, Cowork, and Claude Code.
+
+## Key features
+
+- Edit video by transcript. Ask Claude to cut a section by what was said, trim an intro, or remove a retake.
+- Clean up audio. Remove filler words and long pauses, and reduce background noise with Studio Sound.
+- Make social clips. Find the strongest moments in a long recording and cut vertical clips with captions and speaker cropping.
+- Caption and translate. Add captions to any video and translate subtitles into more than 60 languages.
+- Polish the cut. Add titles, lower thirds, animated text, and b-roll. Blur or replace the background, and fix eye contact so the speaker looks directly into the camera.
+- Add background and sound effects. Put music in the intro, lower it when speaking starts, or add stock sound effects.
+- Search and summarize. Find recordings in your Descript drive, summarize what was said, and draft show notes from the transcript.
+- Publish and export. Create a shareable video link, export SRT subtitles, or send an editable timeline to Premiere Pro, DaVinci Resolve, or Final Cut Pro.
+
+## Try asking
+
+- “Remove the ums and long pauses, then cut this to 3 minutes.”
+- “Find the three best moments in this interview and make vertical clips with captions.”
+- “Make a 30-second promo from my footage, with music and b-roll.”
+- “Add Spanish subtitles and export the SRT file.”
 
 ## What you can do
 
