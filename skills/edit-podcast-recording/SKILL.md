@@ -23,12 +23,11 @@ Find the recording. Use `search_drive` if the user names it, or else this conver
 ## Workflow
 
 1. Hand off to Agent Underlord, Descript's AI editor, with `prompt_project_agent` on the project. One request is quicker than a chain of single-step tools, because each of those is a separate job to start and wait for. In your own words, ask it to use its "Edit podcast recording" skill if it has one, and describe the result the user is after: a finished episode with retakes, filler words, and pre-show chatter removed and the audio cleaned up, plus, for a video show, the shot on whoever is talking, scene layouts, and a lower-third for each speaker. Pass what you know from the list above. Say it should use its judgment for anything you didn't cover and finish in one run, without stopping between phases.
-2. Tell the user in one line what you started and which choices you left to Underlord. They can change any of them once they see the result.
-3. Wait with `wait_for_job`. If Underlord stops to ask something, answer from what you know or tell it to use its judgment, and bring the user in only when it can't go on without them. Reply with `prompt_project_agent` on the same project and `conversation_id`, and repeat the earlier context, because the conversation may not carry over.
+2. Wait with `wait_for_job`. If Underlord stops to ask something, answer from what you know or tell it to use its judgment, and bring the user in only when it can't go on without them. Reply with `prompt_project_agent` on the same project and `conversation_id`, and repeat the earlier context, because the conversation may not carry over.
 
 ## Finish
 
-Share the project link and say what was cut, what was added, and how the episode's length changed if Underlord reports it. Send any change the user wants to Underlord with `prompt_project_agent` on the same project and `conversation_id`. Then offer to:
+Say what was cut, what was added, and how the episode's length changed if Underlord reports it. Send any change the user wants to Underlord with `prompt_project_agent` on the same project and `conversation_id`. Then offer to:
 
 - Cut it into short clips or audiograms with create-clips.
 - Get the transcript with export-transcript.

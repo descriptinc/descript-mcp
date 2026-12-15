@@ -20,7 +20,7 @@ Worth understanding:
 - Lines or shots that have to be in it.
 - Any brand, logo, or layout pack the user wants to use. Otherwise, Underlord designs its scene layouts based on a design direction to fit the content.
 
-Find the media. Use `search_drive` if the user names it, or else this conversation's project or the latest one from `list_projects` (`sort: "last_viewed_at"`). Say which you used. For "the product footage in my drive," search by the product's name. Import anything new with `import_media`, or call `open_descript` if you can't read the file.
+Find the media. Use `search_drive` or `list_projects`, and say which project you used. For "the product footage in my drive," search by the product's name. Import anything new with `import_media`, or call `open_descript` if you can't read the file.
 
 If the source has speech, read it with `export_transcript` (`markdown`, `timecodes: { on_paragraphs: true }`) so the plan can quote real lines.
 
@@ -33,7 +33,7 @@ If the source has speech, read it with `export_transcript` (`markdown`, `timecod
 
 ## Finish
 
-Share the project link, with the hook and the call to action as they ended up. Send any change the user wants to Underlord with `prompt_project_agent` on the same project and `conversation_id`. Then offer:
+Say what the hook and the call to action ended up as. Send any change the user wants to Underlord with `prompt_project_agent` on the same project and `conversation_id`. Then offer:
 
 - A version with a different hook, or in another shape, each as its own composition.
 - A post caption and two or three headline options, written here in chat.

@@ -18,7 +18,7 @@ Underlord generates every scene from what you tell it, so pass on everything the
 - A style they have in mind, or files to build from, like storyboard images, photos, or a logo. Without one, Underlord suggests a style and shows a sample.
 - How long it should be and where it will be shown.
 
-If the user has files to build from, bring them in. Use `search_drive` if the user names it, or else this conversation's project or the latest one from `list_projects` (`sort: "last_viewed_at"`). Say which you used. Import anything new with `import_media`, or call `open_descript` if you can't read the file. With nothing to import, give `prompt_project_agent` a `project_name` in the hand-off, and it starts a new project.
+If the user has files to build from, bring them in. Use `search_drive` or `list_projects`, and say which project you used. Import anything new with `import_media`, or call `open_descript` if you can't read the file. With nothing to import, give `prompt_project_agent` a `project_name` in the hand-off, and it starts a new project.
 
 ## Workflow
 
@@ -30,7 +30,7 @@ If the user has files to build from, bring them in. Use `search_drive` if the us
 
 ## Finish
 
-Share the project link and any next steps Underlord suggests. Then offer to:
+Pass on any next steps Underlord suggests. Then offer to:
 
 - Add captions, or change the music.
 - Add a scene, restyle the animation, or regenerate a character.

@@ -11,11 +11,11 @@ Use this when the user wants the transcript itself.
 
 Get the recording into Descript, if it isn't there yet.
 
-- If it's already in a project, find the project. Use `search_drive` when the user names it or says what's in it, otherwise the project from earlier in this conversation, or the most recent one that fits from `list_projects` with `sort: "last_viewed_at"`. Say which project you used, so the user can correct you, and ask only when two fit equally well. If it has more than one composition, ask which one. Use the project as it is, because transcribing it again re-imports it.
+- If it's already in a project, find it with `search_drive` or `list_projects`, and say which project you used. If it has more than one composition, ask which one. Use the project as it is, because transcribing it again re-imports it.
 - If it's new and you have `transcribe_audio_video`, use that. It makes a project from a link or file, and once `wait_for_job` finishes, it gives you the arguments for `export_transcript`.
 - Otherwise import it with `import_media` and `add_compositions`. If you have no link and can't read the file, call `open_descript` so the user can upload it from the chat app.
 
-If the user names the spoken language and the tool's `language` option lists it, pass it. If it isn't listed (Arabic, Russian, Japanese, Chinese, and Korean aren't), leave `language` out so Descript detects it, and tell the user you couldn't set the language, so the transcript is worth a quick check.
+If the user names the spoken language and the tool's `language` option lists it, pass it. If it isn't listed, leave `language` out so Descript detects it, and tell the user you couldn't set the language, so the transcript is worth a quick check.
 
 ## Workflow
 

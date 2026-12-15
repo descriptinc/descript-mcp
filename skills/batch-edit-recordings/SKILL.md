@@ -22,7 +22,7 @@ Tell the user in a few lines which recordings you found, the edit you'll apply, 
 2. Run the rest. Start one job per project, a few at a time. Keep to one job per project, because two jobs in the same project can undo each other.
 3. Track project, `job_id`, and state. Call `wait_for_job` on each until it stops, and report progress as jobs finish.
 4. If Underlord asks a question in one job, answer from the prompt when it covers it, or tell it to use its judgment. Ask the user only when it can't go on without them, and use that answer for every project.
-5. If a job fails, retry it once. Then list it as failed with the reason and carry on with the others.
+5. If a job fails, list it as failed with the reason and carry on with the others.
 
 ## Finish
 

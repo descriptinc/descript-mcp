@@ -19,7 +19,7 @@ import path from "node:path";
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const GENERAL_URL = "https://api.descript.com/v2/mcp";
 
-const lookup = `Use \`search_drive\` if the user names it, or else this conversation's project or the latest one from \`list_projects\` (\`sort: "last_viewed_at"\`). Say which you used.`;
+const lookup = `Use \`search_drive\` or \`list_projects\`, and say which project you used.`;
 
 const bringIn = `Import anything new with \`import_media\`, or call \`open_descript\` if you can't read the file.`;
 
@@ -47,8 +47,6 @@ const readThese =
     "The request, the conversation, or the project usually tells you most of it. Pass that to Underlord and let it decide the rest. The user can change anything once they see the result.";
 const judgment =
     "Say it should use its judgment for anything you didn't cover and finish in one run, without stopping between phases.";
-const startedStep =
-    "Tell the user in one line what you started and which choices you left to Underlord. They can change any of them once they see the result.";
 const waitStep = "Wait with `wait_for_job`.";
 const questionStep =
     "If Underlord stops to ask something, answer from what you know or tell it to use its judgment, and bring the user in only when it can't go on without them. Reply with `prompt_project_agent` on the same project and `conversation_id`, and repeat the earlier context, because the conversation may not carry over.";
@@ -94,7 +92,7 @@ If the source has speech, read it with \`export_transcript\` (\`markdown\`, \`ti
 
 ## Finish
 
-Share the project link, with the hook and the call to action as they ended up. ${changeLine} Then offer:
+Say what the hook and the call to action ended up as. ${changeLine} Then offer:
 
 - A version with a different hook, or in another shape, each as its own composition.
 - A post caption and two or three headline options, written here in chat.
@@ -121,7 +119,7 @@ Then call \`list_projects\` with \`created_by: "me"\`, sorted by \`last_viewed_a
 ## Workflow
 
 1. Write one short message in the user's language. Start with one sentence on what Descript can do: ${target === "general" ? "edit and clean up recordings, cut clips for social, add captions, b-roll, and music, translate videos, and generate voiceovers, avatars, music, and visuals from a script or an idea" : "edit and clean up recordings, cut clips for social, add captions, b-roll, and music, and translate subtitles"}. Then, in two sentences, say how it works: they describe what they want, and Agent Underlord, the AI editor built into Descript, edits an imported copy of their recording. The result is a Descript project they can open any time and fine-tune in the full Descript editor. If the user already has projects, skip the two sentences on how it works.
-2. Offer three starters as a numbered list, translated if needed. If the user already has a project with media, base the first starter on what's in it, and name the project. For example, a long audio recording suggests cleaning up the episode, a long video suggests cutting clips, a published video suggests clips to promote it, and several short files with no edit suggest putting them together. Make the second starter "Have Underlord review *Episode 42* and suggest what to do with it," and pick the third from the list below. Otherwise offer these three:
+2. Offer three starters as a numbered list, translated if needed. If the user already has a project with media, base the first starter on what's in it and name the project, make the second "Have Underlord review it and suggest what to do with it," and pick the third from the list below. Otherwise offer these three:
    1. Transcribe and clean up my recording: remove the filler words, long pauses, and retakes
    2. Cut my video into captioned clips for TikTok, Reels, or Shorts
    3. Edit my footage into a 30-second video with captions and music
@@ -134,9 +132,7 @@ Then call \`list_projects\` with \`created_by: "me"\`, sorted by \`last_viewed_a
    - \`open_descript\`, which opens an upload panel in the chat app, when you have no link and can't read the file. Descript can't reach files that only exist on your side (like \`/mnt/data/...\`).
    - If no panel appears, ask the user to import the file in Descript and tell you the project's name.
 5. Start on their answer with the skill or tool whose description fits it best, on the project you just imported or found. If none fits, give the request to Underlord with \`prompt_project_agent\`. For the review starter, ask Underlord with \`prompt_project_agent\` to look through the project and suggest three things to do with it, without changing anything, then pass its ideas to the user to pick from.
-6. When the first result is ready, share the project link and say what changed. Then ask which part stands out as the most useful or interesting to change next, and suggest one or two small follow-ups that build on it, like a tighter opening, a different caption style, or a clip cut from it.
-7. When they pick one, send it to Underlord as one short request with \`prompt_project_agent\` on the same project and \`conversation_id\`: what to change, where, and anything to leave alone. Keep it to a single change. A small one is enough to show them how editing by chat works.
-8. When it's done, say in one line what changed, and keep the celebration to a few words. Then let them carry on from there.
+6. When the first result is ready, say what changed and suggest one or two small follow-ups that build on it. Send the one they pick to Underlord on the same project and \`conversation_id\`. One small change by chat is what shows them how editing in Descript works, so keep the celebration short and let them carry on from there.
 
 ## If something goes wrong
 
@@ -177,7 +173,7 @@ If the user has files to build from, bring them in. ${lookup} ${bringIn} ${newPr
 
 ## Finish
 
-Share the project link and any next steps Underlord suggests. Then offer to:
+Pass on any next steps Underlord suggests. Then offer to:
 
 - Add captions, or change the music.
 - Add a scene, restyle the animation, or regenerate a character.
@@ -191,7 +187,7 @@ const SKILLS = [
     {
         name: "edit-talking-head-video",
         lead: "The same raw take can become a brisk vlog or a patient lesson, so it's worth understanding what the user is making before you start.",
-        done: "Share the project link and say what was cut and what was added.",
+        done: "Say what was cut and what was added.",
         title: "Edit talking-head video",
         appName: "Edit talking-head video",
         description: 'Turns a raw talking-head recording, like a vlog, tutorial, or course lesson, into a finished video. Removes retakes and filler words, tightens the pacing, and adds layouts, lower-thirds, and b-roll from the user or stock footage. Use when someone says "edit my vlog" or "clean up this video of me talking."',
@@ -214,7 +210,7 @@ const SKILLS = [
     {
         name: v("translate-subtitles-audio", "translate-video"),
         lead: "A translation request often leaves out who will watch and how, so a few things are worth understanding before you start.",
-        done: "Share the project link and name each language's composition.",
+        done: "Name each language's composition.",
         title: v("Translate and dub a video", "Translate a video"),
         appName: "Translate and dub",
         description: v(
@@ -244,7 +240,7 @@ const SKILLS = [
     {
         name: "script-to-explainer-video",
         lead: v("A voiceover recording, a script, and a bare topic each make a different video, so first work out which one the user has.", "A voiceover recording and a script each make a different video, so first work out which one the user has."),
-        done: v("Share the project link, and say where the narration came from and whether Underlord wrote any of the script.", "Share the project link, and say whether the narration is the user's recording or on-screen text."),
+        done: v("Say where the narration came from and whether Underlord wrote any of the script.", "Say whether the narration is the user's recording or on-screen text."),
         title: "Turn a script into a video",
         appName: "Generate video with voiceover",
         importText: `If the user has media to include, like a recording, images, or a logo, bring it in first. ${lookup} ${bringIn} ${newProject}`,
@@ -266,7 +262,6 @@ const SKILLS = [
                 "What they're starting from. A voiceover recording is the narration. With a recording, the video gets captions so it works with the sound off. With only a script, its key lines go on screen as text overlays over music, or the user can record themselves reading it and share the file. An AI voiceover is available in the Descript app, not through this Claude connector.",
             ),
             "What kind of video it is and who it's for, such as an explainer, a promo, or a product demo, because that sets the tone and the visuals. The script usually shows it.",
-            "Where it will be posted, because that sets the shape, and the length when there's no script to set it.",
             v(avatar, null),
             brand,
         ],
@@ -311,8 +306,7 @@ ${pick(s.importText, target) === "" ? "" : `\n${pick(s.importText, target) ?? me
 ## Workflow
 
 1. ${handoff}
-2. ${startedStep}
-3. ${waitStep} ${questionStep}
+2. ${waitStep} ${questionStep}
 
 ## Finish
 

@@ -11,7 +11,7 @@ A timeline export holds the edit and no media. The other editor also needs the o
 
 ## Set-up
 
-Find the project. Use `search_drive` when the user names it or says what's in it, otherwise the project from earlier in this conversation, or the most recent one that fits from `list_projects` with `sort: "last_viewed_at"`. Say which project you used, so the user can correct you, and ask only when two fit equally well.
+Find the project with `search_drive` or `list_projects`, and say which project you used.
 
 Then call `get_project` to see its compositions and any share links it already has. If the user didn't say which composition, use the one made or edited in this conversation, or the only one with content. Clips and translations each have their own composition, so when the user asks for all of them, handle each one. Ask only when several compositions fit and nothing points to one.
 

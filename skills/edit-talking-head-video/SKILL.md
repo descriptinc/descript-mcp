@@ -19,17 +19,16 @@ Worth understanding:
 - Anything they want kept or cut, because which take to keep can be a judgment call.
 - Any brand, logo, or layout pack the user wants to use. Otherwise, Underlord designs its scene layouts based on a design direction to fit the content.
 
-Find the recording. Use `search_drive` if the user names it, or else this conversation's project or the latest one from `list_projects` (`sort: "last_viewed_at"`). Say which you used. Import anything new with `import_media`, or call `open_descript` if you can't read the file.
+Find the recording. Use `search_drive` or `list_projects`, and say which project you used. Import anything new with `import_media`, or call `open_descript` if you can't read the file.
 
 ## Workflow
 
 1. Hand off to Agent Underlord, Descript's AI editor, with `prompt_project_agent` on the project. One request is quicker than a chain of single-step tools, because each of those is a separate job to start and wait for. In your own words, ask it to use its "Edit talking-head video" skill if it has one, and describe the result the user is after: a finished video with retakes and filler words removed, tighter pacing, scene layouts, a lower-third when there's a name for the speaker, cleaner audio, and the user's b-roll or stock footage in any empty placeholders. Pass what you know from the list above. Say it should use its judgment for anything you didn't cover and finish in one run, without stopping between phases.
-2. Tell the user in one line what you started and which choices you left to Underlord. They can change any of them once they see the result.
-3. Wait with `wait_for_job`. If Underlord stops to ask something, answer from what you know or tell it to use its judgment, and bring the user in only when it can't go on without them. Reply with `prompt_project_agent` on the same project and `conversation_id`, and repeat the earlier context, because the conversation may not carry over.
+2. Wait with `wait_for_job`. If Underlord stops to ask something, answer from what you know or tell it to use its judgment, and bring the user in only when it can't go on without them. Reply with `prompt_project_agent` on the same project and `conversation_id`, and repeat the earlier context, because the conversation may not carry over.
 
 ## Finish
 
-Share the project link and say what was cut and what was added. Send any change the user wants to Underlord with `prompt_project_agent` on the same project and `conversation_id`. Then offer to:
+Say what was cut and what was added. Send any change the user wants to Underlord with `prompt_project_agent` on the same project and `conversation_id`. Then offer to:
 
 - Cut it into short clips with create-clips.
 - Share it with publish-project, which can also export a timeline for another editor.
