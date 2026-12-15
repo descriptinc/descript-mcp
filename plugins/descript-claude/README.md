@@ -11,7 +11,7 @@ This plugin connects Claude to Descript and adds skills that walk Claude through
 - Make social clips. Find the strongest moments in a long recording and cut vertical clips with captions and speaker cropping.
 - Caption and translate. Add captions to any video and translate subtitles into more than 60 languages.
 - Polish the cut. Add titles, lower thirds, animated text, and b-roll. Blur or replace the background, and fix eye contact so the speaker looks directly into the camera.
-- Add background and sound effects. Put music in the intro, lower it when speaking starts, or add stock sound effects.
+- Add background music and sound effects. Put music in the intro, lower it when speaking starts, or add stock sound effects.
 - Search and summarize. Find recordings in your Descript drive, summarize what was said, and draft show notes from the transcript.
 - Publish and export. Create a shareable video link, export SRT subtitles, or send an editable timeline to Premiere Pro, DaVinci Resolve, or Final Cut Pro.
 
