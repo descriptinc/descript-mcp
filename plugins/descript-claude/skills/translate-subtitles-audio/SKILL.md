@@ -17,6 +17,8 @@ It helps to know:
 - Captions burned into the video or a subtitle file (SRT) loaded next to the video. export-transcript makes the file afterward.
 - Whether the video already has captions, which the project shows. Those are translated in place.
 
+Find the recording. Use `search_drive` or `list_projects`, and say which project you used. Import anything new with `import_media`, or call `open_descript` if you can't read the file.
+
 ## Workflow
 
 1. Hand off to Agent Underlord, Descript's AI editor, with `prompt_project_agent` on the project. In your own words, ask for translated captions only, with the original audio kept, as a separate composition for each language, named after the language, so the original stays as it was. Pass what you know from the list above. Say it should use its judgment for anything you didn't cover and finish in one run, without stopping between phases.

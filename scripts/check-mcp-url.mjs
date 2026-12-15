@@ -9,6 +9,7 @@ import { execFileSync } from "node:child_process";
 
 const EXPECTED = "https://api.descript.com/v2/mcp";
 const CLAUDE_EXPECTED = "https://api.descript.com/v2/mcp/claude";
+const CLAUDE_URL_FILES = new Set([".claude-plugin/plugin.json", "README.md"]);
 const URL_PATTERN = /https?:\/\/[a-z0-9.-]*api\.descript\.com[^\s)`"']*/g;
 
 const errors = [];
@@ -22,6 +23,11 @@ const claudeMcpUrl = JSON.parse(readFileSync("plugins/descript-claude/mcp.json",
   ?.mcpServers?.descript?.url;
 if (claudeMcpUrl !== CLAUDE_EXPECTED)
   errors.push(`plugins/descript-claude/mcp.json url is ${claudeMcpUrl}`);
+
+const claudeManifestUrl = JSON.parse(readFileSync(".claude-plugin/plugin.json", "utf8"))?.mcpServers
+  ?.descript?.url;
+if (claudeManifestUrl !== CLAUDE_EXPECTED)
+  errors.push(`.claude-plugin/plugin.json url is ${claudeManifestUrl}`);
 
 const registry = JSON.parse(readFileSync("server.json", "utf8"));
 if (
@@ -46,8 +52,9 @@ if (!deepLink) {
   }
 }
 
-// 3. Every tracked file: any api.descript.com URL must be exactly EXPECTED
-//    or CLAUDE_EXPECTED, and only CLAUDE_EXPECTED under plugins/descript-claude/
+// 3. Every tracked file: any api.descript.com URL must be exactly EXPECTED. Only
+//    plugins/descript-claude/ and CLAUDE_URL_FILES may use CLAUDE_EXPECTED, and
+//    plugins/descript-claude/ may use nothing else.
 const tracked = execFileSync("git", ["ls-files", "-z"]).toString().split("\0").filter(Boolean);
 for (const file of tracked) {
   if (file === "scripts/check-mcp-url.mjs") continue;
@@ -56,7 +63,9 @@ for (const file of tracked) {
   for (const url of new Set(urls)) {
     const allowed = file.startsWith("plugins/descript-claude/")
       ? [CLAUDE_EXPECTED]
-      : [EXPECTED, CLAUDE_EXPECTED];
+      : CLAUDE_URL_FILES.has(file)
+        ? [EXPECTED, CLAUDE_EXPECTED]
+        : [EXPECTED];
     if (!allowed.includes(url)) errors.push(`${file}: unexpected server URL ${url}`);
   }
 }
