@@ -40,7 +40,7 @@
       "onboardingSkill": "./skills/getting-started/SKILL.md",
       "interface": {
         "displayName": "Descript",
-        "shortDescription": "Edit videos and podcasts",
+        "shortDescription": "Edit videos, clips, podcasts",
         "longDescription": "Descript is a video and podcast editor you direct from ChatGPT. Describe what you want: clean up a podcast episode, cut an interview down to its best moments, or turn a webinar into short social clips for TikTok, Reels, and YouTube Shorts. Descript can transcribe recordings, remove filler words and retakes, improve audio, add captions, and apply brand styles. Then publish the video, export captions or a Premiere/Resolve timeline, or open the project in the Descript editor to finish by hand.",
         "developerName": "Descript",
         "category": "Creativity",
