@@ -123,7 +123,7 @@ Then call \`list_projects\` with \`created_by: "me"\`, sorted by \`last_viewed_a
    1. Transcribe and clean up my recording: remove the filler words, long pauses, and retakes
    2. Cut my video into captioned clips for TikTok, Reels, or Shorts
    3. Edit my footage into a 30-second video with captions and music
-3. Ask them to reply with a number. If they picked a starter on their own project, use that project. Otherwise, ask for the recording they want to work on. A link or the Descript upload panel works best.
+3. Ask them to reply with a number. If they picked a starting prompt on their own project, use that project. Otherwise, ask for the recording they want to work on. A link or the Descript upload panel works best.
    - A link (Google Drive, Dropbox, or a direct link), passed to \`import_media\`.
    - The upload panel, which \`open_descript\` opens in the chat app. Descript can't reach files that only exist on your side (like \`/mnt/data/...\`), but if you can read the file yourself, you can upload it with \`import_media\` instead.
    - If no panel appears, ask for a link in the same message, or for them to import the file in Descript and tell you the project's name.
