@@ -31,7 +31,11 @@ You can also just ask for an edit in your own words. Claude sends it to Underlor
 
 Edits happen in your Descript project, so you can open it in Descript any time to review or finish by hand.
 
-This plugin uses Descript's Claude connector, which doesn't generate AI voices, avatars, images, video, music, or dubbed audio. You can add those in the Descript app.
+## About this plugin
+
+This is the Claude variant of the Descript plugin. It connects to Descript's Claude endpoint, `https://api.descript.com/v2/mcp/claude`, which doesn't generate AI images, video, music, voices, avatars, or dubbed audio, so its skills leave those features out. You can add them in the Descript app.
+
+In Claude Code, it installs through `.claude-plugin/marketplace.json` at the root of [this repository](https://github.com/descriptinc/descript-mcp). Other assistants, such as ChatGPT, Cursor, Codex, and Antigravity, use the general plugin at the repository root, which includes the generation features.
 
 ## Help
 
