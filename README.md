@@ -22,7 +22,7 @@
 
 Descript MCP is the official [Model Context Protocol](https://modelcontextprotocol.io) server for [Descript](https://www.descript.com), the video and podcast editor used by more than 6 million creators and teams. Connect it to Claude, ChatGPT, Cursor, Codex, or any other MCP client, and you direct the edit from your AI assistant.
 
-Describe what you want: clean up a podcast episode, cut an interview down to its best moments, or turn a webinar into short social clips for TikTok, Reels, and YouTube Shorts. Descript can transcribe recordings, remove filler words and retakes, improve audio, add captions, and apply brand styles. Then publish the video, export captions or a Premiere/Resolve timeline, or open the project in the Descript editor to finish by hand.
+Descript is a video and podcast editor you direct from your AI assistant. Start from a file, a link, or your Descript drive, and describe what you want: clean up a podcast episode, cut an interview down to its best moments, or turn a webinar into short social clips for TikTok, Instagram, or YouTube. Underlord, Descript's AI editor, makes each edit in a Descript project you can open and finish by hand.
 
 - **Server URL:** `https://api.descript.com/v2/mcp` (Claude clients use `https://api.descript.com/v2/mcp/claude`)
 - **Sign-in:** OAuth with your Descript account. No API token.
@@ -31,12 +31,21 @@ Describe what you want: clean up a podcast episode, cut an interview down to its
 
 ## Key features
 
-- **Edit video by transcript:** Cut a section by what was said, trim an intro, or remove a retake.
-- **Clean up audio:** Remove filler words and long pauses or silences, and reduce background noise.
-- **Style videos and screen recordings:** Apply branded layouts, add titles, lower thirds, and text overlays, or drop in B-roll and automatic captions.
-- **Add background music and sound effects:** Put music under an intro, fade it as the speaker starts, or add stock sound effects.
-- **Search recordings and prep episodes:** Find videos in your Descript drive, summarize transcripts, add chapter markers, draft show notes, and create YouTube thumbnails.
+- **Edit video by transcript:** Ask to cut a section by what was said, trim an intro, or remove a retake.
+- **Clean up audio:** Remove filler words and long pauses, and reduce background noise with Studio Sound.
+- **Make social clips:** Find the strongest moments in a long recording and cut vertical clips with captions and speaker cropping.
+- **Caption and translate:** Add captions to any video and translate subtitles into more than 60 languages.
+- **Polish the cut:** Add titles, lower thirds, animated text, and b-roll. Blur or replace the background, and fix eye contact so the speaker looks directly into the camera.
+- **Add music and sound effects:** Put music in the intro, lower it when speaking starts, or add stock sound effects.
+- **Search and summarize:** Find recordings in your Descript drive, summarize what was said, and draft show notes from the transcript.
 - **Publish and export:** Create a shareable video link, export SRT subtitles, or send an editable timeline to Premiere Pro, DaVinci Resolve, or Final Cut Pro.
+
+## Try asking
+
+- "Remove the ums and long pauses, then cut this to 3 minutes."
+- "Find the three best moments in this interview and make vertical clips with captions."
+- "Make a 30-second promo from my footage, with music and b-roll."
+- "Add Spanish subtitles and export the SRT file."
 
 ## Connect Descript to Claude, ChatGPT, or any AI assistant
 
