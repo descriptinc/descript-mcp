@@ -60,7 +60,7 @@ description: Makes a 15 to 60 second ad or promo for Reels, TikTok, Shorts, or L
 
 # Create a social ad
 
-Makes a short ad from footage, photos, or a screen recording the user already has. You write the brief and the words on screen, and Agent Underlord, Descript's AI editor, cuts the ad in one job.
+Makes a short ad from footage, photos, or a screen recording the user already has. You write the brief and the words on screen, and Underlord, Descript's AI editor, cuts the ad in one job.
 
 ## Set-up
 
@@ -114,7 +114,7 @@ Then call \`list_projects\` with \`created_by: "me"\`, sorted by \`last_viewed_a
 
 ## Workflow
 
-1. Write one short message in the user's language. Start with one sentence on what Descript can do: ${target === "general" ? "edit and clean up recordings, cut clips for social, add captions, b-roll, and music, translate videos, and generate voiceovers, avatars, music, and visuals from a script or an idea" : "edit and clean up recordings, cut clips for social, add captions, b-roll, and music, and translate subtitles"}. Then, in two sentences, say how it works: they describe what they want, and Agent Underlord, the AI editor built into Descript, edits an imported copy of their recording. The result is a Descript project they can open any time and fine-tune in the full Descript editor. If the user already has projects, skip the two sentences on how it works.
+1. Write one short message in the user's language. Start with one sentence on what Descript can do: ${target === "general" ? "edit and clean up recordings, cut clips for social, add captions, b-roll, and music, translate videos, and generate voiceovers, avatars, music, and visuals from a script or an idea" : "edit and clean up recordings, cut clips for social, add captions, b-roll, and music, and translate subtitles"}. Then, in two sentences, say how it works: they describe what they want, and Underlord, the AI editor built into Descript, edits an imported copy of their recording. The result is a Descript project they can open any time and fine-tune in the full Descript editor. If the user already has projects, skip the two sentences on how it works.
 2. Offer three starting prompts as a numbered list, translated if needed. If the user already has a project with audio or video, base the first starting prompt on it and name the project. The project name, its compositions, and their lengths are usually enough. If they don't tell you what the project is, you can ask Underlord with \`prompt_project_agent\` to describe it without changing anything. That runs Underlord and takes longer than the other calls, so use it only when you need to. Make the second "Have Underlord review it and suggest what to do with it," and for the third pick one from the list below that fits the media and doesn't repeat the first. Otherwise, these three are common ways of getting started:
    1. Transcribe and clean up my recording: remove the filler words, long pauses, and retakes
    2. Cut my video into captioned clips for TikTok, Reels, or Shorts
@@ -141,7 +141,7 @@ description: Makes an animated video from a story idea, like a movie-style trail
 
 # Generate an animated story
 
-Turns a story idea into an animated video with several scenes. Agent Underlord, Descript's AI editor, generates every image and clip, plus any voiceover, avatar, or music.
+Turns a story idea into an animated video with several scenes. Underlord, Descript's AI editor, generates every image and clip, plus any voiceover, avatar, or music.
 
 ## Set-up
 
@@ -158,7 +158,7 @@ If the user has files to build from, bring them in. ${lookup} ${bringIn} ${newPr
 
 ## Workflow
 
-1. Hand off to Agent Underlord with \`prompt_project_agent\` on the project, or with a \`project_name\` if there isn't one yet. Ask it to use its "Generate an animated story" skill if it has one, and write the rest of the prompt as a brief built from the list above: the story, the mood and audience, the narrator, the music and sound effects, the style, and the length and platform, each in the user's words where you have them. Say which ones the user left open, so Underlord proposes those instead of guessing silently. Ask it to check in on the style, the characters, and the first frame of each scene before it generates the clips, because changes cost less before the clips exist.
+1. Hand off to Underlord with \`prompt_project_agent\` on the project, or with a \`project_name\` if there isn't one yet. Ask it to use its "Generate an animated story" skill if it has one, and write the rest of the prompt as a brief built from the list above: the story, the mood and audience, the narrator, the music and sound effects, the style, and the length and platform, each in the user's words where you have them. Say which ones the user left open, so Underlord proposes those instead of guessing silently. Ask it to check in on the style, the characters, and the first frame of each scene before it generates the clips, because changes cost less before the clips exist.
 2. Tell the user in one line what you started and what you left to Underlord, and that Underlord will check in a few times before the video is done.
 3. ${waitStep} Each check-in ends a job.
 4. At each check-in, pass on what Underlord shows and asks, with the project link so the user can see the images in Descript. Send their reply with \`prompt_project_agent\` on the same project and \`conversation_id\`, and restate what they've approved so far, because the conversation may not carry over.
@@ -225,7 +225,7 @@ const SKILLS = [
     ],
     wants:
       "a separate composition for each language, named after the language, with the script and captions translated and the original left as it was.",
-    claudeHandoff: `Hand off to Agent Underlord, Descript's AI editor, with \`prompt_project_agent\` on the project. In your own words, ask for translated captions only, with the original audio kept, as a separate composition for each language, named after the language, so the original stays as it was. Pass what you know from the list above. ${judgment}`,
+    claudeHandoff: `Hand off to Underlord, Descript's AI editor, with \`prompt_project_agent\` on the project. In your own words, ask for translated captions only, with the original audio kept, as a separate composition for each language, named after the language, so the original stays as it was. Pass what you know from the list above. ${judgment}`,
     finish: [
       'Make subtitle files: run export-transcript with `format: "srt"` on each language\'s composition.',
       "Publish: run publish-project once for each language's composition.",
@@ -267,7 +267,7 @@ const SKILLS = [
       brand,
     ],
     wants: "a finished narrated video with scene layouts and b-roll that follow the script.",
-    claudeHandoff: `Hand off to Agent Underlord, Descript's AI editor, with \`prompt_project_agent\` on the project, or with a \`project_name\` if there isn't one yet. In your own words, describe the result the user is after: a finished video with scene layouts, on-screen text, and stock b-roll that follow the script. Say the narration is the user's recording if they shared one, with captions on it. Otherwise, text overlays carry the script's key lines over a stock music bed, with no generated narration. Paste the script in full, and pass what you know from the list above. ${judgment}`,
+    claudeHandoff: `Hand off to Underlord, Descript's AI editor, with \`prompt_project_agent\` on the project, or with a \`project_name\` if there isn't one yet. In your own words, describe the result the user is after: a finished video with scene layouts, on-screen text, and stock b-roll that follow the script. Say the narration is the user's recording if they shared one, with captions on it. Otherwise, text overlays carry the script's key lines over a stock music bed, with no generated narration. Paste the script in full, and pass what you know from the list above. ${judgment}`,
     finish: [
       v("Translate and dub it into other languages.", "Add translated captions."),
       v(null, "Change the caption style or the text overlays."),
@@ -286,7 +286,7 @@ function render(s, target) {
   const handoff =
     target === "claude" && s.claudeHandoff
       ? s.claudeHandoff
-      : `Hand off to Agent Underlord, Descript's AI editor, with \`prompt_project_agent\` ${pick(s.importText, target) ? "on the project, or with a `project_name` if there isn't one yet" : "on the project"}.${s.oneJob ? ` ${oneJob}` : ""} In your own words, ask it to use its "${s.appName}" skill if it has one, and describe the result the user is after: ${pick(s.wants, target)} Pass what you know from the list above. ${judgment}`;
+      : `Hand off to Underlord, Descript's AI editor, with \`prompt_project_agent\` ${pick(s.importText, target) ? "on the project, or with a `project_name` if there isn't one yet" : "on the project"}.${s.oneJob ? ` ${oneJob}` : ""} In your own words, ask it to use its "${s.appName}" skill if it has one, and describe the result the user is after: ${pick(s.wants, target)} Pass what you know from the list above. ${judgment}`;
   return `---
 name: ${name}
 description: ${pick(s.description, target)}

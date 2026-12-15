@@ -18,7 +18,7 @@ If the user has images, a logo, or b-roll to include, import them with `import_m
 
 ## Workflow
 
-1. Hand off to Agent Underlord, Descript's AI editor, with `prompt_project_agent` on the project, or with a `project_name` if there isn't one yet. In your own words, ask it to use its "Generate video with voiceover" skill if it has one, and describe the result the user is after: a short narrated video with scene layouts, b-roll, and captions, from a script Underlord writes from the article and an AI voice reads. Paste the article's full text and its link, and ask it to keep the main points and the author's voice. Say it should use its judgment for anything you didn't cover and finish in one run, without stopping between phases.
+1. Hand off to Underlord, Descript's AI editor, with `prompt_project_agent` on the project, or with a `project_name` if there isn't one yet. In your own words, ask it to use its "Generate video with voiceover" skill if it has one, and describe the result the user is after: a short narrated video with scene layouts, b-roll, and captions, from a script Underlord writes from the article and an AI voice reads. Paste the article's full text and its link, and ask it to keep the main points and the author's voice. Say it should use its judgment for anything you didn't cover and finish in one run, without stopping between phases.
 2. Wait with `wait_for_job`. If Underlord stops to ask something, answer from what you know or tell it to use its judgment, and bring the user in only when it can't go on without them. Reply with `prompt_project_agent` on the same project and `conversation_id`, and repeat the earlier context, because the conversation may not carry over.
 
 ## Finish

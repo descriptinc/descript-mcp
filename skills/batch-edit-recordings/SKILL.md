@@ -5,7 +5,7 @@ description: Runs one edit across many recordings, like cleaning up every episod
 
 # Edit many recordings the same way
 
-Runs one edit across many projects. Agent Underlord works inside one project at a time, so the planning, the fan-out, and the report happen here.
+Runs one edit across many projects. Underlord works inside one project at a time, so the planning, the fan-out, and the report happen here.
 
 ## Set-up
 
