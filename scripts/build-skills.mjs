@@ -3,9 +3,8 @@
 //   skills/<name>/SKILL.md          general MCP (/v2/mcp): ChatGPT, Cursor, Codex, Antigravity
 //   plugins/descript-claude/skills/<name>/SKILL.md   Claude Code (/v2/mcp/claude)
 // The Claude endpoint has no image, video, music, avatar, voice, or dubbing
-// generation (Anthropic Software Directory Policy), so Claude variants drop
-// those steps and the skills built on them (script-to-explainer-video,
-// article-to-video, generate-an-animated-story).
+// generation (Anthropic Software Directory Policy), so Claude variants drop those
+// steps, and the Claude set leaves out generate-an-animated-story.
 // COPIED skills are hand-written in skills/ and copied into plugins/descript-claude/skills/
 // unchanged. PER_SET skills are hand-written separately in both sets. CLAUDE.md lists them.
 // Every skill body has the same three sections: Set-up, Workflow, Finish.
@@ -15,8 +14,10 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { findLeaks } from "./claude-leaks.mjs";
 
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const root = fileURLToPath(new URL("..", import.meta.url));
 const GENERAL_URL = "https://api.descript.com/v2/mcp";
 
 const lookup = `Use \`search_drive\` or \`list_projects\`, and say which project you used.`;
@@ -54,11 +55,7 @@ const changeLine =
 
 const socialAd = (target) => `---
 name: create-social-ad
-description: ${
-  target === "general"
-    ? "Makes a 15 to 60 second ad or promo for Reels, TikTok, Shorts, or LinkedIn from the user's own footage, product shots, or testimonials. Writes the hook and on-screen text, then cuts the ad. Use when someone has footage and wants an ad, promo, or UGC-style video."
-    : "Makes a 15 to 60 second ad or promo for Reels, TikTok, Shorts, or LinkedIn from the user's own footage, product shots, or testimonials. Writes the hook and on-screen text, then cuts the ad. Use when someone has footage and wants an ad, promo, or UGC-style video."
-}
+description: Makes a 15 to 60 second ad or promo for Reels, TikTok, Shorts, or LinkedIn from the user's own footage, product shots, or testimonials. Writes the hook and on-screen text, then cuts the ad. Use when someone has footage and wants an ad, promo, or UGC-style video.
 ---
 
 # Create a social ad
@@ -221,7 +218,6 @@ const SKILLS = [
     ),
     ask: "Ask the user only, in one question, for the target languages, when they named none, and the video, when none was shared and you can't find one in Descript.",
     understandLabel: "It helps to know:",
-    importText: v(null, ""),
     understand: [
       "Which languages, and for which audience.",
       "Captions burned into the video or a subtitle file (SRT) loaded next to the video. export-transcript makes the file afterward.",
@@ -290,7 +286,7 @@ function render(s, target) {
   const handoff =
     target === "claude" && s.claudeHandoff
       ? s.claudeHandoff
-      : `Hand off to Agent Underlord, Descript's AI editor, with \`prompt_project_agent\` ${s.importText ? "on the project, or with a `project_name` if there isn't one yet" : "on the project"}.${s.oneJob ? ` ${oneJob}` : ""} In your own words, ask it to use its "${s.appName}" skill if it has one, and describe the result the user is after: ${pick(s.wants, target)} Pass what you know from the list above.${s.pass ? ` ${s.pass}` : ""} ${judgment}`;
+      : `Hand off to Agent Underlord, Descript's AI editor, with \`prompt_project_agent\` ${pick(s.importText, target) ? "on the project, or with a `project_name` if there isn't one yet" : "on the project"}.${s.oneJob ? ` ${oneJob}` : ""} In your own words, ask it to use its "${s.appName}" skill if it has one, and describe the result the user is after: ${pick(s.wants, target)} Pass what you know from the list above. ${judgment}`;
   return `---
 name: ${name}
 description: ${pick(s.description, target)}
@@ -307,7 +303,9 @@ ${pick(s.lead, target)} ${readThese} ${pick(s.ask, target)}
 ${s.understandLabel ?? "Worth understanding:"}
 
 ${bullets(list(s.understand, target))}
-${pick(s.importText, target) === "" ? "" : `\n${pick(s.importText, target) ?? media}\n`}
+
+${pick(s.importText, target) ?? media}
+
 ## Workflow
 
 1. ${handoff}
@@ -383,26 +381,10 @@ function outputs() {
 }
 
 const check = process.argv.includes("--check");
-const stale = [];
-for (const [rel, content] of outputs()) {
-  const abs = path.join(root, rel);
-  const current = fs.existsSync(abs) ? fs.readFileSync(abs, "utf8") : null;
-  if (current === content) continue;
-  if (check) stale.push(rel);
-  else {
-    fs.mkdirSync(path.dirname(abs), { recursive: true });
-    fs.writeFileSync(abs, content);
-  }
-}
-if (check && stale.length > 0) {
-  console.error(
-    `Skills are out of date. Run node scripts/build-skills.mjs. Stale:\n- ${stale.join("\n- ")}`,
-  );
-  process.exit(1);
-}
+const files = outputs();
 
 const broken = [];
-for (const [rel, content] of outputs()) {
+for (const [rel, content] of files) {
   if (!rel.endsWith("SKILL.md")) continue;
   if (content.includes("[object Object]"))
     broken.push(`${rel}: a v() value wasn't unwrapped with pick()`);
@@ -415,19 +397,44 @@ if (broken.length > 0) {
   process.exit(1);
 }
 
-const BANNED =
-  /\b(dub|dubbed|dubbing|avatar|ai voice|text-to-speech|animated stor(y|ies)|generate (an? )?(image|illustration|video|music|speech|voice))/i;
+const claudeSkills = path.join(root, CLAUDE_DIR, "skills");
+const orphans = fs
+  .readdirSync(claudeSkills, { withFileTypes: true })
+  .filter((e) => e.isDirectory() && !files.has(`${CLAUDE_DIR}/skills/${e.name}/SKILL.md`))
+  .map((e) => `${CLAUDE_DIR}/skills/${e.name}`);
+if (orphans.length > 0) {
+  console.error(
+    `These Claude skill folders aren't built or copied by this script. Add them to SKILLS, COPIED, or PER_SET, or delete them:\n- ${orphans.join("\n- ")}`,
+  );
+  process.exit(1);
+}
+
 const leaks = [];
-for (const [rel, content] of outputs()) {
+for (const [rel, content] of files) {
   if (!rel.startsWith(`${CLAUDE_DIR}/`)) continue;
-  // A Claude skill may say that a generative feature is available in the Descript app.
-  const body = content.replace(/[^.\n]*Descript app[^.\n]*\./g, "");
-  const m = body.match(BANNED);
-  if (m) leaks.push(`${rel}: "${m[0]}"`);
+  for (const word of findLeaks(content)) leaks.push(`${rel}: "${word}"`);
 }
 if (leaks.length > 0) {
   console.error(
     `Claude skills mention generative features the Claude endpoint doesn't offer:\n- ${leaks.join("\n- ")}`,
+  );
+  process.exit(1);
+}
+
+const stale = [];
+for (const [rel, content] of files) {
+  const abs = path.join(root, rel);
+  const current = fs.existsSync(abs) ? fs.readFileSync(abs, "utf8") : null;
+  if (current === content) continue;
+  if (check) stale.push(rel);
+  else {
+    fs.mkdirSync(path.dirname(abs), { recursive: true });
+    fs.writeFileSync(abs, content);
+  }
+}
+if (check && stale.length > 0) {
+  console.error(
+    `Skills are out of date. Run node scripts/build-skills.mjs. Stale:\n- ${stale.join("\n- ")}`,
   );
   process.exit(1);
 }
