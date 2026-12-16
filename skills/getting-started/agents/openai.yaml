@@ -1,0 +1,11 @@
+interface:
+  icon_small: "./assets/logo.svg"
+  icon_large: "./assets/logo.svg"
+  brand_color: "#651A39"
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "descript"
+      description: "Descript video and audio tools"
+      transport: "streamable_http"
+      url: "https://api.descript.com/v2/mcp"

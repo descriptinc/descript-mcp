@@ -14,6 +14,7 @@
 <p align="center">
   <a href="#connect-descript-to-claude-chatgpt-or-any-ai-assistant">Connect</a> ·
   <a href="#what-you-can-do-with-descript-mcp">Use cases</a> ·
+  <a href="#skills">Skills</a> ·
   <a href="#descript-mcp-tools">Tools</a> ·
   <a href="#faq">FAQ</a> ·
   <a href="https://help.descript.com/developers/mcp/overview">Developer docs</a>
@@ -49,11 +50,11 @@ Describe what you want: clean up a podcast episode, cut an interview down to its
 | **Antigravity**   | Open this repo as a workspace, and add the server to your MCP config                                                                                                                                                                                                                                                                                                                                                      |
 | **Anything else** | Add a remote MCP server with the URL `https://api.descript.com/v2/mcp`. [Guide](https://help.descript.com/api-and-mcp/mcp-custom)                                                                                                                                                                                                                                                                                         |
 
-In Claude Code, Codex, and Cursor, Descript installs as a plugin: the MCP server plus guidance the agent loads on its own. That guidance is the skills in [`skills/`](skills) for jobs like editing, publishing, and exporting, and a Cursor rule in [`rules/`](rules). [`AGENTS.md`](AGENTS.md) has the same guidance for agents that read it.
+In Claude Code, Codex, and Cursor, Descript installs as a plugin: the MCP server plus guidance the agent loads on its own. That guidance is the [skills](#skills) for jobs like editing, clipping, and publishing, and a Cursor rule in [`rules/`](rules). [`AGENTS.md`](AGENTS.md) has the same guidance for agents that read it.
 
 ### Connect Descript to Claude Code
 
-This repo is a Claude Code plugin. Installing it adds the MCP server and the skills:
+This repo is a Claude Code plugin marketplace. Installing it adds the MCP server on Descript's Claude endpoint and the Claude skill set, which lives in [`plugins/descript-claude/`](plugins/descript-claude):
 
 ```
 /plugin marketplace add descriptinc/descript-mcp
@@ -151,6 +152,28 @@ Common jobs, each with an example request and what Descript does.
 | **Search everything you've recorded**      | "Which calls mentioned the refund policy?" or "Find the episode where we talked about burnout."<br>Searches your whole Descript drive by name or by what was said, and links straight to each result.                                                         |
 | **Publish and hand off**                   | "Publish it and send me the link, then export a timeline for Premiere Pro."<br>Publishes a shareable link and a video file, or exports a timeline for Premiere Pro, DaVinci Resolve, or Final Cut Pro.                                                        |
 
+## Skills
+
+Skills tell your AI assistant how to do common jobs with Descript, and when to hand the edit to Underlord. They are for MCP clients only: they don't change the Descript app or Underlord's own skills.
+
+| Skill                        | What it does                                                                                                                                                                                                                                                                                                                               |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `getting-started`            | Welcomes a new Descript user, checks the connection, offers three starting prompts, and gets them to a first result on their own recording. Use right after the plugin is installed, or when someone asks how to start with Descript or what it can do.                                                                                    |
+| `edit-talking-head-video`    | Turns a raw talking-head recording, like a vlog, tutorial, or course lesson, into a finished video. Removes retakes and filler words, tightens the pacing, and adds layouts, lower-thirds, and b-roll from the user or stock footage. Use when someone says "edit my vlog" or "clean up this video of me talking."                         |
+| `edit-podcast-recording`     | Turns a raw podcast or interview into a finished episode. Removes filler words, retakes, and pre-show chatter, and adds the user's intro, outro, or music. Video shows also get speaker cuts and lower-thirds. Use when someone says "edit my podcast" or has a raw conversation to clean up.                                              |
+| `create-clips`               | Clips the best moments of a long podcast, interview, or livestream into captioned TikToks, Reels, and YouTube Shorts, or audiograms for audio-only podcasts. Use when someone says "clip this episode" or "make Shorts from this."                                                                                                         |
+| `create-social-ad`           | Makes a 15 to 60 second ad or promo for Reels, TikTok, Shorts, or LinkedIn from the user's own footage, product shots, or testimonials. Writes the hook and on-screen text, then cuts the ad. Use when someone has footage and wants an ad, promo, or UGC-style video.                                                                     |
+| `find-highlights`            | Finds the best standalone moments in a podcast, interview, webinar, or talk and lists each with timestamps and why it works, without cutting anything. Use when someone wants highlights, key moments, the best quotes, or ideas for a teaser.                                                                                             |
+| `translate-subtitles-audio`  | Translates a video into other languages as captions, an SRT file, or AI-dubbed audio with a voice for each speaker. Each language gets its own version. Use when someone says "dub this in Spanish," "add French subtitles," or "make a Spanish version."                                                                                  |
+| `script-to-explainer-video`  | Makes a narrated explainer, promo, or product demo from a script, a topic, or a voiceover recording, with no footage needed. Uses an AI voice or the user's narration, with layouts, b-roll, and an optional AI avatar. Use when someone wants a video from a script or idea, or a faceless or avatar video.                               |
+| `article-to-video`           | Turns a blog post, article, newsletter, or press release into a short narrated video. Writes a new script from the piece, voices it with AI, and adds scene layouts, b-roll, and captions. Use when someone wants a video from a blog post or article, or wants to share written content as a video on YouTube, LinkedIn, or social media. |
+| `generate-an-animated-story` | Makes an animated video from a story idea, like a movie-style trailer or an illustrated kids' story, without any footage. Underlord generates the characters, scenes, and an optional voiceover, and checks the look with the user first. Use when someone wants an animated story, a cartoon, or an AI trailer.                           |
+| `batch-edit-recordings`      | Runs one edit across many recordings, like cleaning up every episode in a folder or making vertical versions of a series. Tests it on the first recording, then runs the rest and reports links. Use when someone has a folder, series, or backlog to process the same way.                                                                |
+| `publish-project`            | Publishes a finished Descript project as a share link and a downloadable file, or exports the timeline to Premiere Pro, DaVinci Resolve, Final Cut Pro, Pro Tools, or another editor. Use when someone wants to share, download, or export a finished video, or keep editing in another app.                                               |
+| `export-transcript`          | Transcribes a meeting, lecture, interview, podcast, or video into plain text, Markdown, or an SRT subtitle file, with speaker names and timecodes if wanted. Works from a link, an upload, or a Descript project. Use when someone says "transcribe this" or wants a transcript or subtitles.                                              |
+
+The skills above are in [`skills/`](skills), and Codex, Cursor, Antigravity, and the ChatGPT app use them. Claude Code gets a narrower set in [`plugins/descript-claude/skills/`](plugins/descript-claude/skills), because Descript's Claude endpoint doesn't generate voices, avatars, images, video, music, or dubs. It leaves out `generate-an-animated-story`, builds explainers and article videos from on-screen text, stock b-roll, and the user's own narration, and its `translate-subtitles-audio` does captions and subtitles only.
+
 ## Descript MCP tools
 
 Your assistant picks the right tool for each request. This is the set it picks from. Editing runs through Underlord, Descript's AI co-editor. Tools that start work return a `job_id`, and `wait_for_job` reports progress and the result.
@@ -227,6 +250,8 @@ npm install
 npm run check   # lint, format check, tests, and plugin validation
 npm run fmt     # apply formatting
 ```
+
+There are two skill sets, `skills/` and `plugins/descript-claude/skills/`, and most of them are generated or copied by `scripts/build-skills.mjs`. [CLAUDE.md](CLAUDE.md#editing-skills) says where each skill is edited.
 
 CI runs the same checks on every pull request. [RELEASE.md](RELEASE.md) covers how the ChatGPT listing is refreshed from this repo, how direct installs ship, and how the MCP Registry listing is published.
 

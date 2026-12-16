@@ -188,6 +188,72 @@ describe("validatePortablePlugin", () => {
       /missing skills\/demo\/agents\/openai\.yaml/,
     ));
 
+  it("accepts a skill icon and brand color", async () => {
+    const dir = await fixtureCopy(async (d) => {
+      await fs.mkdir(path.join(d, "skills/demo/assets"));
+      await fs.writeFile(path.join(d, "skills/demo/assets/icon.svg"), "<svg/>");
+      const file = path.join(d, SKILL_YAML);
+      const text = await fs.readFile(file, "utf8");
+      await fs.writeFile(
+        file,
+        `interface:\n  icon_small: "./assets/icon.svg"\n  brand_color: "#651A39"\n${text}`,
+      );
+    });
+    assert.deepEqual(await validatePortablePlugin(dir), []);
+  });
+
+  it("rejects a skill icon outside the skill folder, and a non-hex brand color", async () => {
+    const dir = await fixtureCopy(async (d) => {
+      const file = path.join(d, SKILL_YAML);
+      const text = await fs.readFile(file, "utf8");
+      await fs.writeFile(
+        file,
+        `interface:\n  icon_small: "../../assets/logo.svg"\n  brand_color: "red"\n${text}`,
+      );
+    });
+    const errors = await validatePortablePlugin(dir);
+    assert.ok(
+      errors.some((e) => /"icon_small" must be a file path inside skills\/demo/.test(e)),
+      errors.join("\n"),
+    );
+    assert.ok(
+      errors.some((e) => /"brand_color" must be a hex color/.test(e)),
+      errors.join("\n"),
+    );
+  });
+
+  it("rejects a skill icon that is a directory or a missing file", async () => {
+    for (const icon of ["./assets", "./assets/missing.svg"]) {
+      const dir = await fixtureCopy(async (d) => {
+        await fs.mkdir(path.join(d, "skills/demo/assets"), { recursive: true });
+        const text = await fs.readFile(path.join(d, SKILL_YAML), "utf8");
+        await fs.writeFile(
+          path.join(d, SKILL_YAML),
+          `interface:\n  icon_small: "${icon}"\n${text}`,
+        );
+      });
+      const errors = await validatePortablePlugin(dir);
+      assert.ok(
+        errors.some((e) => /"icon_small" must be a file path inside skills\/demo/.test(e)),
+        `expected an icon error for ${icon}, got:\n${errors.join("\n") || "(none)"}`,
+      );
+    }
+  });
+
+  it("rejects a Claude plugin version that drifts from plugin.json", () =>
+    expectError(async (d) => {
+      const dir = path.join(d, "plugins/descript-claude/.claude-plugin");
+      await fs.mkdir(dir, { recursive: true });
+      await fs.writeFile(path.join(dir, "plugin.json"), JSON.stringify({ version: "0.0.1" }));
+    }, /plugins\/descript-claude\/\.claude-plugin\/plugin\.json version "0\.0\.1" does not match/));
+
+  it("rejects a Claude skill whose frontmatter name doesn't match its folder", () =>
+    expectError(async (d) => {
+      const dir = path.join(d, "plugins/descript-claude/skills/demo");
+      await fs.mkdir(dir, { recursive: true });
+      await fs.writeFile(path.join(dir, "SKILL.md"), "---\nname: other\ndescription: x\n---\n");
+    }, /plugins\/descript-claude\/skills\/demo\/SKILL\.md frontmatter "name" must be "demo"/));
+
   it("rejects a hyphenated transport in a skill openai.yaml", () =>
     expectError(async (d) => {
       const file = path.join(d, SKILL_YAML);
