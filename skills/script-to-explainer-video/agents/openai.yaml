@@ -1,4 +1,6 @@
 interface:
+  display_name: "Turn a script into a video"
+  short_description: "Explainers and demo videos with voiceover"
   icon_small: "./assets/logo.svg"
   icon_large: "./assets/logo.svg"
   brand_color: "#651A39"

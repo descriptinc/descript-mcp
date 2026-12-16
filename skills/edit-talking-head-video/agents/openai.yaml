@@ -1,4 +1,6 @@
 interface:
+  display_name: "Edit talking-head video"
+  short_description: "Edit a vlog, tutorial, or lesson"
   icon_small: "./assets/logo.svg"
   icon_large: "./assets/logo.svg"
   brand_color: "#651A39"
