@@ -2,8 +2,7 @@
 
 // Asserts the MCP server URL is identical everywhere it appears:
 // mcp.json, the docs, and the base64-encoded Cursor deep link in the README.
-// Claude clients use a Claude-specific endpoint, matching the Claude directory
-// connector, so the Claude Code manifest points there instead.
+// The Claude Code plugin under plugins/descript-claude/ uses the Claude endpoint instead.
 
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -20,6 +19,16 @@ const mcpJson = JSON.parse(readFileSync("mcp.json", "utf8"));
 const mcpUrl = mcpJson?.mcpServers?.descript?.url;
 if (mcpUrl !== EXPECTED) errors.push(`mcp.json url is ${mcpUrl}`);
 
+const claudeMcpUrl = JSON.parse(readFileSync("plugins/descript-claude/mcp.json", "utf8"))
+  ?.mcpServers?.descript?.url;
+if (claudeMcpUrl !== CLAUDE_EXPECTED)
+  errors.push(`plugins/descript-claude/mcp.json url is ${claudeMcpUrl}`);
+
+const claudeManifestUrl = JSON.parse(readFileSync(".claude-plugin/plugin.json", "utf8"))?.mcpServers
+  ?.descript?.url;
+if (claudeManifestUrl !== CLAUDE_EXPECTED)
+  errors.push(`.claude-plugin/plugin.json url is ${claudeManifestUrl}`);
+
 const registry = JSON.parse(readFileSync("server.json", "utf8"));
 if (
   registry.remotes?.length !== 1 ||
@@ -27,13 +36,6 @@ if (
   registry.remotes[0].url !== EXPECTED
 ) {
   errors.push(`server.json must have one streamable-http remote at ${EXPECTED}`);
-}
-
-// 1b. Claude Code manifest
-const claudeManifest = JSON.parse(readFileSync(".claude-plugin/plugin.json", "utf8"));
-const claudeUrl = claudeManifest?.mcpServers?.descript?.url;
-if (claudeUrl !== CLAUDE_EXPECTED) {
-  errors.push(`.claude-plugin/plugin.json url is ${claudeUrl}`);
 }
 
 // 2. Cursor deep link in README (config=<base64 JSON>)
@@ -50,16 +52,21 @@ if (!deepLink) {
   }
 }
 
-// 3. Every tracked file: any api.descript.com URL must be exactly EXPECTED
+// 3. Every tracked file: any api.descript.com URL must be exactly EXPECTED. Only
+//    plugins/descript-claude/ and CLAUDE_URL_FILES may use CLAUDE_EXPECTED, and
+//    plugins/descript-claude/ may use nothing else.
 const tracked = execFileSync("git", ["ls-files", "-z"]).toString().split("\0").filter(Boolean);
 for (const file of tracked) {
   if (file === "scripts/check-mcp-url.mjs") continue;
   const text = readFileSync(file, "utf8");
   const urls = (text.match(URL_PATTERN) ?? []).map((u) => u.replace(/[.,;:]+$/, ""));
   for (const url of new Set(urls)) {
-    if (url === EXPECTED) continue;
-    if (url === CLAUDE_EXPECTED && CLAUDE_URL_FILES.has(file)) continue;
-    errors.push(`${file}: unexpected server URL ${url}`);
+    const allowed = file.startsWith("plugins/descript-claude/")
+      ? [CLAUDE_EXPECTED]
+      : CLAUDE_URL_FILES.has(file)
+        ? [EXPECTED, CLAUDE_EXPECTED]
+        : [EXPECTED];
+    if (!allowed.includes(url)) errors.push(`${file}: unexpected server URL ${url}`);
   }
 }
 
@@ -68,4 +75,4 @@ if (errors.length > 0) {
   for (const e of errors) console.error(`- ${e}`);
   process.exit(1);
 }
-console.log(`MCP URL consistent: ${EXPECTED} (Claude: ${CLAUDE_EXPECTED})`);
+console.log(`MCP URL consistent: ${EXPECTED}`);

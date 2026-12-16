@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "descript",
-      "source": ".",
+      "source": "./plugins/descript-claude",
       "description": "Import media, edit with Underlord, publish share links, and export transcripts or Premiere/Resolve timelines — from your agent."
     }
   ]

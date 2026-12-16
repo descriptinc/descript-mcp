@@ -36,6 +36,9 @@ jobs:
       - name: Syntax-check scripts
         run: for f in scripts/*.mjs; do node --check "$f" && echo "ok $f"; done
 
+      - name: Skills match the generator
+        run: node scripts/build-skills.mjs --check
+
       - name: Validate Cursor plugin
         run: node scripts/validate-plugin.mjs
 
@@ -49,6 +52,7 @@ jobs:
         run: |
           npm install -g @anthropic-ai/claude-code@2.1.267
           claude plugin validate .
+          claude plugin validate plugins/descript-claude
 
       - name: Check MCP server URL consistency
         run: node scripts/check-mcp-url.mjs
