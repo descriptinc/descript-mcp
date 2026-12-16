@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "descript",
   "version": "1.3.0",
-  "description": "Import media, edit with Underlord, publish share links, and export transcripts or Premiere/Resolve timelines — from your agent.",
+  "description": "Descript is a video and podcast editor you direct from your AI assistant. Describe what you want: clean up a podcast episode, cut an interview down to its best moments, or turn a webinar into short social clips. Descript can transcribe recordings, remove filler words and retakes, improve audio, add captions, and apply brand styles. Then publish the video, export captions or a timeline for another editor, or open the project in the Descript editor to finish by hand.",
   "author": {
     "name": "Descript",
     "email": "support@descript.com",
@@ -13,28 +13,36 @@
   "license": "Apache-2.0",
   "keywords": [
     "descript",
-    "underlord",
-    "video",
-    "audio",
-    "media",
-    "editing",
+    "video editing",
+    "podcast",
     "transcription",
-    "transcript",
+    "transcribe",
     "captions",
-    "export",
-    "premiere",
-    "resolve",
-    "publish",
-    "oauth",
-    "ai",
-    "mcp"
+    "subtitles",
+    "clips",
+    "social video",
+    "remove filler words",
+    "audio cleanup",
+    "text to video",
+    "text to speech",
+    "translate",
+    "voiceover",
+    "dubbing",
+    "avatar",
+    "highlights",
+    "b-roll",
+    "repurpose media",
+    "explainer",
+    "audiogram",
+    "underlord"
   ],
   "extensions": {
     "com.openai": {
+      "onboardingSkill": "./skills/getting-started/SKILL.md",
       "interface": {
         "displayName": "Descript",
-        "shortDescription": "Edit video by chatting",
-        "longDescription": "Descript lets you edit video and audio by editing text. Import media from URLs or file uploads, create projects, and use Underlord — Descript's AI co-editor — to trim, rearrange, remove filler words, add captions, and more. Publish a shareable link, or export a transcript or a Premiere Pro / DaVinci Resolve timeline, all from your assistant. In ChatGPT, open the Descript sidebar to browse your projects, pick a project and composition for your next request, and upload files into a new project while you watch the progress.",
+        "shortDescription": "Edit videos, clips, podcasts",
+        "longDescription": "Descript is a video and podcast editor you direct from ChatGPT. Start from a file, a link, or your Descript drive, and describe what you want: clean up a podcast episode, cut an interview down to its best moments, or turn a webinar into short social clips for TikTok, Instagram, or YouTube. Underlord, Descript’s AI editor, makes each edit in a Descript project you can open and finish by hand.\n\nKey features:\n\n- Edit video by transcript. Ask to cut a section by what was said, trim an intro, or remove a retake.\n- Clean up audio. Remove filler words and long pauses, and reduce background noise with Studio Sound.\n- Make social clips. Find the strongest moments in a long recording and cut vertical clips with captions and speaker cropping.\n- Caption and translate. Add captions to any video and translate subtitles into more than 60 languages.\n- Polish the cut. Add titles, lower thirds, animated text, and b-roll. Blur or replace the background, and fix eye contact so the speaker looks directly into the camera.\n- Add background music and sound effects. Put music in the intro, lower it when speaking starts, or add stock sound effects.\n- Search and summarize. Find recordings in your Descript drive, summarize what was said, and draft show notes from the transcript.\n- Publish and export. Create a shareable video link, export SRT subtitles, or send an editable timeline to Premiere Pro, DaVinci Resolve, or Final Cut Pro.\n\nTry asking:\n\n- “Remove the ums and long pauses, then cut this to 3 minutes.”\n- “Find the three best moments in this interview and make vertical clips with captions.”\n- “Make a 30-second promo from my footage, with music and b-roll.”\n- “Add Spanish subtitles and export the SRT file.”",
         "developerName": "Descript",
         "category": "Creativity",
         "websiteURL": "https://www.descript.com/mcp",
@@ -44,9 +52,9 @@
         "logo": "./assets/logo.svg",
         "composerIcon": "./assets/logo.svg",
         "defaultPrompt": [
-          "Create a video project from these clips and remove the filler words",
-          "Publish my project as a shareable video link",
-          "Export my project's transcript as an SRT file"
+          "Transcribe and clean up my recording",
+          "Cut my video into short social clips",
+          "Edit my footage into a 30-second video"
         ]
       },
       "review": {

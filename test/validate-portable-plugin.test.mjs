@@ -196,10 +196,25 @@ describe("validatePortablePlugin", () => {
       const text = await fs.readFile(file, "utf8");
       await fs.writeFile(
         file,
-        `interface:\n  icon_small: "./assets/icon.svg"\n  brand_color: "#651A39"\n${text}`,
+        `interface:\n  display_name: "Demo"\n  short_description: "A demo skill"\n  icon_small: "./assets/icon.svg"\n  brand_color: "#651A39"\n${text}`,
       );
     });
     assert.deepEqual(await validatePortablePlugin(dir), []);
+  });
+
+  it("rejects a skill interface without display_name or short_description", async () => {
+    const dir = await fixtureCopy(async (d) => {
+      const file = path.join(d, SKILL_YAML);
+      const text = await fs.readFile(file, "utf8");
+      await fs.writeFile(file, `interface:\n  brand_color: "#651A39"\n${text}`);
+    });
+    const errors = await validatePortablePlugin(dir);
+    for (const key of ["display_name", "short_description"]) {
+      assert.ok(
+        errors.some((e) => e.includes(`"${key}" is required when interface is present`)),
+        errors.join("\n"),
+      );
+    }
   });
 
   it("rejects a skill icon outside the skill folder, and a non-hex brand color", async () => {
@@ -208,7 +223,7 @@ describe("validatePortablePlugin", () => {
       const text = await fs.readFile(file, "utf8");
       await fs.writeFile(
         file,
-        `interface:\n  icon_small: "../../assets/logo.svg"\n  brand_color: "red"\n${text}`,
+        `interface:\n  display_name: "Demo"\n  short_description: "A demo skill"\n  icon_small: "../../assets/logo.svg"\n  brand_color: "red"\n${text}`,
       );
     });
     const errors = await validatePortablePlugin(dir);
@@ -229,7 +244,7 @@ describe("validatePortablePlugin", () => {
         const text = await fs.readFile(path.join(d, SKILL_YAML), "utf8");
         await fs.writeFile(
           path.join(d, SKILL_YAML),
-          `interface:\n  icon_small: "${icon}"\n${text}`,
+          `interface:\n  display_name: "Demo"\n  short_description: "A demo skill"\n  icon_small: "${icon}"\n${text}`,
         );
       });
       const errors = await validatePortablePlugin(dir);

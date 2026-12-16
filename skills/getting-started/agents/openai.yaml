@@ -1,4 +1,6 @@
 interface:
+  display_name: "Get started with Descript"
+  short_description: "Connect Descript and make a first edit"
   icon_small: "./assets/logo.svg"
   icon_large: "./assets/logo.svg"
   brand_color: "#651A39"

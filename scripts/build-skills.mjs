@@ -319,7 +319,27 @@ ${bullets(list(s.finish, target))}
 `;
 }
 
-const openaiYaml = `interface:
+// OpenAI rejects an agents/openai.yaml interface without display_name and short_description:
+// https://developers.openai.com/plugins/deploy/submission-errors (skill agent metadata errors)
+const SHORT_DESCRIPTIONS = {
+  "getting-started": "Connect Descript and make a first edit",
+  "edit-talking-head-video": "Edit a vlog, tutorial, or lesson",
+  "edit-podcast-recording": "Edit a raw podcast into an episode",
+  "create-clips": "Cut captioned clips for social",
+  "create-social-ad": "Make a short ad from your footage",
+  "find-highlights": "List the best moments with timestamps",
+  "translate-subtitles-audio": "Localize with subtitles or dubbing in 60+ languages",
+  "script-to-explainer-video": "Explainers and demo videos with voiceover",
+  "article-to-video": "Make a short video from an article or blog",
+  "generate-an-animated-story": "Generate an animated video from a story idea",
+  "batch-edit-recordings": "Apply one edit to many recordings",
+  "publish-project": "Share a link or export a timeline",
+  "export-transcript": "Transcribe or export a transcript",
+};
+
+const openaiYaml = (displayName, shortDescription) => `interface:
+  display_name: ${JSON.stringify(displayName)}
+  short_description: ${JSON.stringify(shortDescription)}
   icon_small: "./assets/logo.svg"
   icon_large: "./assets/logo.svg"
   brand_color: "#651A39"
@@ -374,7 +394,17 @@ function outputs() {
     ...COPIED,
   ];
   for (const name of general) {
-    files.set(`skills/${name}/agents/openai.yaml`, openaiYaml);
+    const rel = `skills/${name}/SKILL.md`;
+    const skillMd = files.get(rel) ?? fs.readFileSync(path.join(root, rel), "utf8");
+    const title = skillMd.match(/^# (.+)$/m)?.[1];
+    const shortDescription = SHORT_DESCRIPTIONS[name];
+    if (!title || !shortDescription) {
+      console.error(
+        `skills/${name} needs a "# " title in SKILL.md and an entry in SHORT_DESCRIPTIONS.`,
+      );
+      process.exit(1);
+    }
+    files.set(`skills/${name}/agents/openai.yaml`, openaiYaml(title, shortDescription));
     files.set(`skills/${name}/assets/logo.svg`, logo);
   }
   return files;

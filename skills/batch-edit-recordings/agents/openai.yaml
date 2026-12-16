@@ -1,4 +1,6 @@
 interface:
+  display_name: "Edit many recordings the same way"
+  short_description: "Apply one edit to many recordings"
   icon_small: "./assets/logo.svg"
   icon_large: "./assets/logo.svg"
   brand_color: "#651A39"
