@@ -13,7 +13,29 @@
             "client": {
               "mode": "cimd"
             },
-            "baseScopes": ["mcp:full_access", "mcp:call_tool"]
+            "authorizationServerBase": "https://auth.descript.com",
+            "resource": "https://api.descript.com/v2/mcp",
+            "baseScopes": [],
+            "defaultScopes": [
+              "offline_access",
+              "openid",
+              "profile",
+              "mcp:call_tool",
+              "mcp:full_access"
+            ],
+            "scopesSupported": [
+              "mcp:call_tool",
+              "mcp:full_access",
+              "offline_access",
+              "openid",
+              "profile"
+            ],
+            "tokenEndpointAuthMethodsSupported": [
+              "client_secret_basic",
+              "client_secret_post",
+              "none"
+            ],
+            "oidcEnabled": false
           }
         }
       }

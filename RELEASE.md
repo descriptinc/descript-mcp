@@ -17,19 +17,29 @@ this repo publishes or submits anything on its own.
 
 When updating the live OpenAI app from this repo:
 
-- **Preserve the published package identity.** The later OpenAI update must keep
-  the downloaded release's package identity (`app-69f0dc45f6048191876c14c1016fe778`)
-  and its existing MCP configuration. Use this repo only as the content source
-  for the listing, review, and publication metadata (`extensions.com.openai` in `plugin.json`),
-  the skills, and each skill's icon and MCP dependency file
-  (`skills/<skill>/agents/openai.yaml`, with the icon in `skills/<skill>/assets/`).
+- **Start from the published package.** In the OpenAI portal, download the
+  release ZIP of the published version. Diff it against this repo, carry the
+  changes forward, bump the version, and upload the result as a new version of
+  the existing plugin.
+- **Preserve the published package identity.** Keep the downloaded release's
+  package identity (`app-69f0dc45f6048191876c14c1016fe778`), including the
+  server key in its `.mcp.json`. Do not replace it with the repo's `descript`
+  name.
+- **Take content from this repo.** That covers the listing, review, and
+  publication metadata (`extensions.com.openai` in `plugin.json`), the skills,
+  each skill's icon and MCP dependency file (`skills/<skill>/agents/openai.yaml`,
+  with the icon in `skills/<skill>/assets/`), and the OAuth settings below.
+- **Keep the OAuth settings complete.** The `extensions["com.openai"].auth`
+  block in the package's `.mcp.json` must match the one in this repo's
+  `mcp.json`. OpenAI treats the uploaded block as the plugin's complete OAuth
+  configuration, so any setting left out is removed. Change OAuth settings in
+  this repo first, then carry the whole block into the package.
+- **Check the settings diff before publishing.** After an upload, the portal
+  shows how the uploaded MCP settings differ from the live ones. Confirm that
+  only the intended settings changed.
 - **Do not rename the live plugin or create a new listing.** Renaming the live
   app or spinning up a second listing would orphan the existing app and its
   users.
-- **Reconcile, do not overwrite blindly.** The submitted release ZIP is
-  downloaded and reconciled against this repo after this repo's PR is reviewed
-  and merged. Diff the ZIP against the repo, carry the metadata/skill changes
-  forward, and keep the package identity and MCP config from the ZIP.
 
 ## Releasing the ChatGPT extension (1.3.0)
 
@@ -80,8 +90,9 @@ Release order:
    decision from the release owner.
 3. **Build the ZIP from the submitted 1.2.0 artifact.** Download the 1.2.0
    package from the portal, keep its package identity
-   (`app-69f0dc45f6048191876c14c1016fe778`) and MCP configuration, and carry
-   this repo's `plugin.json` metadata and skills into it.
+   (`app-69f0dc45f6048191876c14c1016fe778`), and carry this repo's
+   `plugin.json` metadata, skills, and complete OAuth block from `mcp.json`
+   into it, as described above.
    As of this change, the 1.2.0 artifact is not in this repo; get it from the
    portal before building.
 4. **Validate, then upload.** Run `npm run check` on this repo. Upload the ZIP,
