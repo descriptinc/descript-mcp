@@ -17,29 +17,29 @@ this repo publishes or submits anything on its own.
 
 When updating the live OpenAI app from this repo:
 
-- **Preserve the published package identity.** The later OpenAI update must keep
-  the downloaded release's package identity (`app-69f0dc45f6048191876c14c1016fe778`)
-  and its existing MCP configuration. Use this repo only as the content source
-  for the listing metadata (`extensions.com.openai.interface` in `plugin.json`),
-  the skills, and each skill's icon and MCP dependency file
-  (`skills/<skill>/agents/openai.yaml`, with the icon in `skills/<skill>/assets/`).
+- **Start from the published package.** In the OpenAI portal, download the
+  release ZIP of the published version. Diff it against this repo, carry the
+  changes forward, bump the version, and upload the result as a new version of
+  the existing plugin.
+- **Preserve the published package identity.** Keep the downloaded release's
+  package identity (`app-69f0dc45f6048191876c14c1016fe778`), including the
+  server key in its `.mcp.json`. Do not replace it with the repo's `descript`
+  name.
+- **Take content from this repo.** That covers the listing metadata
+  (`extensions.com.openai.interface` in `plugin.json`), the skills, each skill's
+  icon and MCP dependency file (`skills/<skill>/agents/openai.yaml`, with the
+  icon in `skills/<skill>/assets/`), and the OAuth settings below.
+- **Keep the OAuth settings complete.** The `extensions["com.openai"].auth`
+  block in the package's `.mcp.json` must match the one in this repo's
+  `mcp.json`. OpenAI treats the uploaded block as the plugin's complete OAuth
+  configuration, so any setting left out is removed. Change OAuth settings in
+  this repo first, then carry the whole block into the package.
+- **Check the settings diff before publishing.** After an upload, the portal
+  shows how the uploaded MCP settings differ from the live ones. Confirm that
+  only the intended settings changed.
 - **Do not rename the live plugin or create a new listing.** Renaming the live
   app or spinning up a second listing would orphan the existing app and its
   users.
-- **Reconcile, do not overwrite blindly.** The 1.0.0 release ZIP will be
-  downloaded and reconciled against this repo after this repo's PR is reviewed
-  and merged. Diff the ZIP against the repo, carry the metadata/skill changes
-  forward, and keep the package identity and MCP config from the ZIP.
-
-## Remaining release prerequisites
-
-These are tracked outside this repo and must land before the OpenAI refresh
-goes live:
-
-- The server-side changes in descriptinc/descript#46686 must be deployed and the
-  plugin rescanned by OpenAI's tooling.
-- The 1.0.0 release ZIP reconciliation above, preserving package identity
-  `app-69f0dc45f6048191876c14c1016fe778`.
 
 ## Direct installs (Cursor, Claude Code, Codex, Antigravity)
 
