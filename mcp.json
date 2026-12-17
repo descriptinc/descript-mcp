@@ -3,7 +3,20 @@
   "mcpServers": {
     "descript": {
       "type": "streamable-http",
-      "url": "https://api.descript.com/v2/mcp"
+      "url": "https://api.descript.com/v2/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://web.descript.com/authorize",
+            "tokenUrl": "https://auth.descript.com/v1/oauth2/token",
+            "client": {
+              "mode": "cimd"
+            },
+            "baseScopes": ["mcp:full_access", "mcp:call_tool"]
+          }
+        }
+      }
     }
   }
 }
