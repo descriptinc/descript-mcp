@@ -25,10 +25,10 @@ When updating the live OpenAI app from this repo:
   package identity (`app-69f0dc45f6048191876c14c1016fe778`), including the
   server key in its `.mcp.json`. Do not replace it with the repo's `descript`
   name.
-- **Take content from this repo.** That covers the listing metadata
-  (`extensions.com.openai.interface` in `plugin.json`), the skills, each skill's
-  icon and MCP dependency file (`skills/<skill>/agents/openai.yaml`, with the
-  icon in `skills/<skill>/assets/`), and the OAuth settings below.
+- **Take content from this repo.** That covers the listing, review, and
+  publication metadata (`extensions.com.openai` in `plugin.json`), the skills,
+  each skill's icon and MCP dependency file (`skills/<skill>/agents/openai.yaml`,
+  with the icon in `skills/<skill>/assets/`), and the OAuth settings below.
 - **Keep the OAuth settings complete.** The `extensions["com.openai"].auth`
   block in the package's `.mcp.json` must match the one in this repo's
   `mcp.json`. OpenAI treats the uploaded block as the plugin's complete OAuth
@@ -40,6 +40,63 @@ When updating the live OpenAI app from this repo:
 - **Do not rename the live plugin or create a new listing.** Renaming the live
   app or spinning up a second listing would orphan the existing app and its
   users.
+
+## Releasing the ChatGPT extension (1.3.0)
+
+1.3.0 adds the Descript sidebar in ChatGPT: a read-only project browser,
+project and composition selection as context, and upload with progress. The
+package changes live in `plugin.json` under `extensions["com.openai"]`:
+
+- `interface`: listing copy, including the sidebar.
+- `review.test_cases`: exactly 5 `positive` cases (`description`, `prompt`,
+  `tools_triggered`, `expected_behavior`) and 3 `negative` cases
+  (`description`, `prompt`, and, by repo rule, `expected_behavior`).
+  `tools_triggered` lists exact MCP tool names, comma-separated. The cases
+  follow the reviewer table in the extension v1 plan and need a reviewer Drive
+  with a "Webinar demo" project, a "Demo" composition, an empty-result search,
+  and a small sample media file.
+- `review.demo_recording_url`: optional in the ZIP but required before MCP
+  review. Omitting it keeps the value saved in the portal, so set it here or in
+  **Review details** once the walkthrough video exists.
+- `review.commerce` is optional. Omitting it keeps the portal's saved value.
+- `publication.release_notes`: the 1.3.0 release notes. `countries` is omitted
+  on purpose so existing country targeting is preserved.
+
+`scripts/validate-portable-plugin.mjs` enforces the documented field set,
+shapes, counts, and limits from
+<https://developers.openai.com/plugins/deploy/submission#manifest-fields> and
+<https://developers.openai.com/plugins/deploy/submission-errors>.
+
+Never commit reviewer credentials, test-account details, or reviewer
+instructions. Enter them in the submission portal only. The validator rejects
+`reviewer_instructions` and credential-like keys and values.
+
+The launcher tool name `open_descript` in the review test cases is provisional.
+It is defined by the monorepo branch `claude/chatgpt-extension-browser`. If the
+shipped name differs, update `tools_triggered` before building the ZIP.
+
+Release order:
+
+1. **Ship the server first.** The sidebar tools (`open_descript` and the
+   updated `file_upload_ui` flow) must be deployed to
+   `https://api.descript.com/v2/mcp` and rescanned in the portal before you
+   submit the package: final submission requires "a successful, current tool
+   scan" of the production server. New tools stay unavailable to users until
+   they pass automated checks; changed tools keep their live definition while
+   an update is held.
+2. **One review at a time.** Only one review can be active per plugin. To
+   submit 1.3.0 while 1.2.0 is in review, the portal requires waiting for the
+   decision or cancelling the 1.2.0 review. Do not cancel it without an explicit
+   decision from the release owner.
+3. **Build the ZIP from the submitted 1.2.0 artifact.** Download the 1.2.0
+   package from the portal, keep its package identity
+   (`app-69f0dc45f6048191876c14c1016fe778`), and carry this repo's
+   `plugin.json` metadata, skills, and complete OAuth block from `mcp.json`
+   into it, as described above.
+   As of this change, the 1.2.0 artifact is not in this repo; get it from the
+   portal before building.
+4. **Validate, then upload.** Run `npm run check` on this repo. Upload the ZIP,
+   fix any Metadata & Skills findings, wait for the safety scans, and submit.
 
 ## Direct installs (Cursor, Claude Code, Codex, Antigravity)
 
