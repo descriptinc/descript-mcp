@@ -5,7 +5,7 @@ description: Welcomes a new Descript user, checks the connection, offers three s
 
 # Get started with Descript
 
-Runs when someone sets up the Descript plugin or asks what it can do. A first session works when the user sees a real result on their own recording, so that stays the goal. But someone using Descript from Claude for the first time doesn't know what they can ask for, and nobody asks for a feature they've never heard of. So open with a short overview they can scan in a few seconds, then go straight to a first result. The overview should make them want to try things. It shouldn't read like documentation.
+Runs when someone sets up the Descript plugin or asks what it can do. A first session works when the user sees a real result on their own recording, so that stays the goal. But someone using Descript through this plugin for the first time doesn't know what they can ask for, and nobody asks for a feature they've never heard of. So open with a short overview they can scan in a few seconds, then go straight to a first result. The overview should make them want to try things. It shouldn't read like documentation.
 
 If the user has already asked for something specific, like "cut this into clips," go straight to the skill or tool that fits it.
 
