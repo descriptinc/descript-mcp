@@ -164,6 +164,26 @@ describe("validatePortablePlugin", () => {
     );
   });
 
+  it("rejects too many, duplicate, or over-long capabilities", async () => {
+    await expectError(
+      (d) =>
+        editJson(
+          d,
+          "plugin.json",
+          (p) => (iface(p).capabilities = Array.from({ length: 21 }, (_, i) => `c${i}`)),
+        ),
+      /21 capabilities entries; max is 20/,
+    );
+    await expectError(
+      (d) => editJson(d, "plugin.json", (p) => (iface(p).capabilities = ["same", "same"])),
+      /"capabilities" entries must be unique/,
+    );
+    await expectError(
+      (d) => editJson(d, "plugin.json", (p) => (iface(p).capabilities = ["c".repeat(121)])),
+      /capabilities\[0\] is 121 chars; max is 120/,
+    );
+  });
+
   it("rejects a root-level agents/openai.yaml map", () =>
     expectError(async (d) => {
       await fs.mkdir(path.join(d, "agents"));

@@ -47,10 +47,13 @@ const INTERFACE_KEYS = new Set([
   ...INTERFACE_URL_KEYS,
   ...INTERFACE_ASSET_KEYS,
   "defaultPrompt",
+  "capabilities",
 ]);
 const URL_MAX = 1024;
 const DEFAULT_PROMPT_MAX = 3;
 const DEFAULT_PROMPT_LENGTH_MAX = 128;
+const CAPABILITIES_MAX = 20;
+const CAPABILITY_LENGTH_MAX = 120;
 
 const SKILL_INTERFACE_KEYS = new Set([
   "display_name",
@@ -106,6 +109,23 @@ function parseFrontmatter(content) {
 export async function validatePortablePlugin(root) {
   const errors = [];
   const err = (m) => errors.push(m);
+  const checkStringList = (obj, key, max, lengthMax, where) => {
+    const list = obj[key];
+    if (list === undefined) return;
+    if (!Array.isArray(list)) {
+      err(`${where} "${key}" must be an array.`);
+      return;
+    }
+    if (list.length > max) err(`${where} has ${list.length} ${key} entries; max is ${max}.`);
+    if (new Set(list).size !== list.length) err(`${where} "${key}" entries must be unique.`);
+    list.forEach((v, i) => {
+      if (typeof v !== "string" || v.trim().length === 0) {
+        err(`${where} ${key}[${i}] must be a non-empty string.`);
+      } else if (len(v) > lengthMax) {
+        err(`${where} ${key}[${i}] is ${len(v)} chars; max is ${lengthMax}.`);
+      }
+    });
+  };
 
   async function readJson(rel) {
     let raw;
@@ -176,30 +196,8 @@ export async function validatePortablePlugin(root) {
       else if (len(v) > URL_MAX) err(`${where} "${key}" exceeds ${URL_MAX} chars.`);
     }
     for (const key of INTERFACE_ASSET_KEYS) await checkAsset(iface[key], `${where} "${key}"`);
-    const prompts = iface.defaultPrompt;
-    if (prompts !== undefined) {
-      if (!Array.isArray(prompts)) {
-        err(`${where} "defaultPrompt" must be an array.`);
-      } else {
-        if (prompts.length > DEFAULT_PROMPT_MAX) {
-          err(
-            `${where} has ${prompts.length} defaultPrompt entries; max is ${DEFAULT_PROMPT_MAX}.`,
-          );
-        }
-        if (new Set(prompts).size !== prompts.length) {
-          err(`${where} "defaultPrompt" entries must be unique.`);
-        }
-        prompts.forEach((p, i) => {
-          if (typeof p !== "string" || p.trim().length === 0) {
-            err(`${where} defaultPrompt[${i}] must be a non-empty string.`);
-          } else if (len(p) > DEFAULT_PROMPT_LENGTH_MAX) {
-            err(
-              `${where} defaultPrompt[${i}] is ${len(p)} chars; max is ${DEFAULT_PROMPT_LENGTH_MAX}.`,
-            );
-          }
-        });
-      }
-    }
+    checkStringList(iface, "defaultPrompt", DEFAULT_PROMPT_MAX, DEFAULT_PROMPT_LENGTH_MAX, where);
+    checkStringList(iface, "capabilities", CAPABILITIES_MAX, CAPABILITY_LENGTH_MAX, where);
   }
 
   // Root mcp.json.
